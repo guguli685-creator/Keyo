@@ -217,7 +217,15 @@
       <a href="#features">功能</a>
       <a href="#security">安全</a>
       <a href="https://github.com/guguli685-creator/Keyo" target="_blank" rel="noopener">开源项目</a>
-      <select id="lang-select" aria-label="Language" style="background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 30px 9px 16px;font:inherit;font-size:14px;line-height:1.4;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23a12c4d%27 stroke-width=%272.5%27 stroke-linecap=%27round%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;font-weight:700;color:var(--rose-dark);cursor:pointer"><option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
+      <span class="lang-wrap" style="position:relative;display:inline-block">
+        <button id="lang-btn" type="button" aria-haspopup="true" style="display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 15px 9px 17px;font:inherit;font-size:14px;font-weight:700;color:var(--rose-dark);cursor:pointer;line-height:1.4"><span id="lang-label">中文</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <span id="lang-menu" style="display:none;position:absolute;right:0;top:calc(100% + 10px);background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:7px;min-width:138px;box-shadow:0 18px 44px rgba(150,44,76,.16);z-index:40">
+          <button type="button" data-lang="zh" style="display:block;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:10px 14px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer">中文</button>
+          <button type="button" data-lang="en" style="display:block;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:10px 14px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer">English</button>
+          <button type="button" data-lang="ja" style="display:block;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:10px 14px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer">日本語</button>
+          <button type="button" data-lang="ko" style="display:block;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:10px 14px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer">한국어</button>
+        </span>
+      </span>
     </nav>
   </div>
 </header>
@@ -411,15 +419,22 @@
     nodes.forEach(function(item){ var d=DICTS[lang]; item.node.nodeValue = d && d[item.key] ? item.zh.replace(item.key,d[item.key]) : item.zh; });
     document.documentElement.lang = lang==='zh' ? 'zh-CN' : lang;
     document.title = TITLES[lang] || TITLES.zh;
-    var sel=document.getElementById('lang-select');
-    if(sel) sel.value = lang;
+    var lab=document.getElementById('lang-label');
+    if(lab) lab.textContent = {zh:'中文',en:'English',ja:'日本語',ko:'한국어'}[lang] || '中文';
     try{localStorage.setItem('keyo-lang',lang);}catch(e){}
   }
   collect();
   var saved='zh'; try{saved=localStorage.getItem('keyo-lang')||'zh';}catch(e){}
   if(saved && saved!=='zh') apply(saved);
-  var sel=document.getElementById('lang-select');
-  if(sel) sel.addEventListener('change',function(){ apply(sel.value); });
+  var lbtn=document.getElementById('lang-btn');
+  var lmenu=document.getElementById('lang-menu');
+  if(lbtn && lmenu){
+    lbtn.addEventListener('click',function(e){ e.stopPropagation(); lmenu.style.display = lmenu.style.display==='block' ? 'none' : 'block'; });
+    lmenu.querySelectorAll('[data-lang]').forEach(function(b){
+      b.addEventListener('click',function(){ apply(b.getAttribute('data-lang')); lmenu.style.display='none'; });
+    });
+    document.addEventListener('click',function(){ lmenu.style.display='none'; });
+  }
 })();
 </script>
 </body>
