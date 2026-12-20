@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyo — 极简本地密码库</title>
+<meta name="description" content="Keyo 是极简本地密码库：密码、验证码、卡片与通行密钥只存手机，整库 AES-256-GCM 加密，无账号、无服务器、不上云。">
+<link rel="icon" href="keyo-logo.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#fff8f9; --bg2:#fdf0f3; --card:#ffffff; --ink:#2c1d23; --sub:#7a646d;
+    --rose:#b83a5e; --rose-dark:#962c4c; --blush:#f7dde5; --blush2:#f3cbd7;
+    --mint:#e2f1e8; --mint-ink:#17604a; --line:#f0d8df; --shadow:0 24px 60px rgba(150,44,76,.14);
+    --radius:28px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(900px 520px at 85% -80px, #f9d7e1 0%, rgba(249,215,225,0) 60%),
+      radial-gradient(760px 480px at -120px 320px, #e4f2ea 0%, rgba(228,242,234,0) 55%),
+      var(--bg);
+    color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+  /* ---------- 顶栏 ---------- */
+  header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(255,248,249,.78);border-bottom:1px solid rgba(240,216,223,.7)}
+  .nav{display:flex;align-items:center;gap:14px;height:66px}
+  .brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;letter-spacing:.2px}
+  .brand img{width:38px;height:38px;border-radius:11px;background:#fff;box-shadow:0 6px 18px rgba(184,58,94,.18)}
+  .nav-links{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:15px;color:var(--sub);font-weight:600}
+  .nav-links a:hover{color:var(--rose)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;
+       font-weight:700;transition:transform .18s ease, box-shadow .18s ease, background .18s ease;white-space:nowrap}
+  .btn:active{transform:scale(.97)}
+  .btn-rose{background:var(--rose);color:#fff;box-shadow:0 12px 28px rgba(184,58,94,.32)}
+  .btn-rose:hover{background:var(--rose-dark);transform:translateY(-1px)}
+  .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--blush2);transform:translateY(-1px)}
+  .btn-nav{padding:10px 20px;font-size:15px}
+  .btn-big{padding:16px 30px;font-size:17px}
+  .btn svg{width:19px;height:19px;flex:none}
+
+  /* ---------- Hero ---------- */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:72px 0 84px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+        color:var(--rose-dark);font-size:13.5px;font-weight:700;padding:7px 15px;border-radius:999px;margin-bottom:24px}
+  .pill i{width:8px;height:8px;border-radius:50%;background:#35b57f;display:inline-block}
+  h1{font-size:clamp(38px,5.4vw,58px);line-height:1.18;font-weight:850;letter-spacing:-.5px}
+  h1 .rose{color:var(--rose)}
+  .lead{margin-top:20px;font-size:18px;color:var(--sub);max-width:30em}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero-note{margin-top:18px;font-size:14px;color:var(--sub)}
+  .hero-note b{color:var(--mint-ink)}
+  .ticks{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:15px;font-weight:600;color:#5d4750}
+  .ticks span{display:inline-flex;align-items:center;gap:7px}
+  .ticks svg{width:17px;height:17px;color:var(--rose)}
+
+  /* ---------- 手机预览 ---------- */
+  .phone-zone{display:flex;justify-content:center;position:relative}
+  .phone-zone::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,#f6cfdb 0%,rgba(246,207,219,0) 68%);top:50%;left:50%;transform:translate(-50%,-50%)}
+  .phone{position:relative;width:300px;border-radius:46px;background:#24161c;padding:11px;box-shadow:var(--shadow);transform:rotate(1.6deg)}
+  .screen{border-radius:37px;background:linear-gradient(180deg,#fdf3f5,#fbf0f3);overflow:hidden;padding:20px 17px 16px;min-height:560px;display:flex;flex-direction:column}
+  .status{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#8a6b76;padding:0 6px 14px}
+  .screen h3{font-size:25px;font-weight:850;padding:0 4px}
+  .search{margin:13px 0 15px;background:#fff;border-radius:999px;padding:11px 17px;color:#a48792;font-size:14px;display:flex;gap:8px;align-items:center}
+  .chips{display:flex;gap:8px;margin-bottom:14px}
+  .chip{font-size:13px;font-weight:700;padding:7px 15px;border-radius:999px;background:#fff;color:#8a6b76}
+  .chip.on{background:var(--rose);color:#fff}
+  .item{background:#fff;border-radius:21px;padding:14px 16px;display:flex;align-items:center;gap:13px;margin-bottom:10px}
+  .avatar{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:850;font-size:17px;flex:none}
+  .a1{background:#f7dde5;color:#962c4c}.a2{background:#e2f1e8;color:#17604a}.a3{background:#e6e4f7;color:#4b4390}.a4{background:#fdeeda;color:#96650f}
+  .item b{display:block;font-size:15.5px;line-height:1.35}
+  .item small{color:#a48792;font-size:13px}
+  .item .dots{margin-left:auto;color:#c4a3af;font-weight:800;letter-spacing:2px}
+  .code-card{background:linear-gradient(135deg,#b83a5e,#962c4c);color:#fff;border-radius:23px;padding:17px 19px;margin:4px 0 12px}
+  .code-card small{opacity:.82;font-size:12.5px;font-weight:600}
+  .code-card .code{font-size:31px;font-weight:850;letter-spacing:5px;line-height:1.3;font-variant-numeric:tabular-nums}
+  .bar{height:5px;border-radius:99px;background:rgba(255,255,255,.32);margin-top:9px;overflow:hidden}
+  .bar i{display:block;height:100%;width:64%;background:#fff;border-radius:99px}
+  .dock{margin-top:auto;background:rgba(255,255,255,.92);border-radius:999px;padding:9px;display:flex;justify-content:space-between;box-shadow:0 14px 34px rgba(150,44,76,.16)}
+  .dock span{width:41px;height:41px;border-radius:50%;display:grid;place-items:center;color:#9a7684}
+  .dock span svg{width:20px;height:20px}
+  .dock .on{width:auto;padding:0 17px;background:var(--blush);color:var(--rose-dark);font-weight:800;font-size:14px;gap:6px;display:flex;align-items:center}
+  .float-tag{position:absolute;background:#fff;border-radius:17px;padding:11px 16px;font-size:13.5px;font-weight:750;
+    box-shadow:0 16px 38px rgba(150,44,76,.17);display:flex;align-items:center;gap:8px;z-index:2}
+  .float-tag svg{width:17px;height:17px;color:var(--rose)}
+  .tag-a{top:64px;left:2%}.tag-b{bottom:88px;right:0}
+
+  /* ---------- 通用区块 ---------- */
+  section{padding:70px 0}
+  .sec-head{max-width:640px;margin-bottom:38px}
+  .sec-head h2{font-size:clamp(27px,3.6vw,36px);font-weight:850;letter-spacing:-.3px;line-height:1.3}
+  .sec-head p{margin-top:11px;color:var(--sub);font-size:16.5px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:27px 25px;transition:transform .2s ease,box-shadow .2s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(150,44,76,.11)}
+  .icon{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;margin-bottom:16px;background:var(--bg2);color:var(--rose)}
+  .icon svg{width:25px;height:25px}
+  .card h3{font-size:18px;font-weight:800;margin-bottom:7px}
+  .card p{color:var(--sub);font-size:15px}
+
+  /* ---------- 安全 ---------- */
+  .security{background:linear-gradient(160deg,#331a23,#241219);color:#fbeef2;border-radius:40px;padding:56px;margin:10px 0}
+  .security h2{font-size:clamp(26px,3.4vw,34px);font-weight:850}
+  .security .sub{color:#d8b3c0;margin-top:10px;max-width:42em}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:34px 0 8px}
+  .flow .step{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:19px;padding:16px 19px}
+  .flow .step b{display:block;font-size:16px}
+  .flow .step small{color:#d8b3c0;font-size:13px}
+  .flow .arrow{color:#e58aa8;font-size:20px;font-weight:800}
+  .sec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:30px}
+  .sec-grid div{border-top:1px solid rgba(255,255,255,.14);padding-top:17px}
+  .sec-grid b{display:block;margin-bottom:5px}
+  .sec-grid p{color:#d8b3c0;font-size:14.5px}
+
+  /* ---------- 下载 ---------- */
+  .download{text-align:center;padding:84px 0 78px}
+  .download img{width:92px;height:92px;border-radius:26px;background:#fff;box-shadow:0 18px 44px rgba(184,58,94,.22)}
+  .download h2{font-size:clamp(29px,4vw,40px);font-weight:850;margin-top:24px}
+  .download p{color:var(--sub);margin:12px auto 0;max-width:34em;font-size:16.5px}
+  .download .cta{justify-content:center}
+  .dl-meta{margin-top:20px;font-size:14px;color:var(--sub)}
+  .dl-meta a{color:var(--rose);font-weight:700}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 42px;color:var(--sub);font-size:14.5px}
+  .foot{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
+  .foot .brand{font-size:17px;color:var(--ink)}
+  .foot .brand img{width:29px;height:29px;border-radius:9px}
+  .foot-links{margin-left:auto;display:flex;gap:24px;font-weight:600}
+  .foot-links a:hover{color:var(--rose)}
+
+  @media (max-width:920px){
+    .hero{grid-template-columns:1fr;padding:48px 0 62px;gap:52px}
+    .lead{max-width:none}
+    .grid,.sec-grid{grid-template-columns:1fr 1fr}
+    .security{padding:38px 28px;border-radius:32px}
+    .nav-links a:not(.btn){display:none}
+  }
+  @media (max-width:600px){
+    .grid,.sec-grid{grid-template-columns:1fr}
+    section{padding:52px 0}
+    .phone{width:282px}
+    .tag-a{left:0}.tag-b{right:0}
+    .btn-big{padding:15px 24px;font-size:16px}
+    .flow{flex-direction:column;align-items:stretch}
+    .flow .arrow{transform:rotate(90deg);align-self:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><img src="keyo-logo.svg" alt="Keyo 图标">Keyo</a>
+    <nav class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#security">安全</a>
+      <a href="https://github.com/guguli685-creator/Keyo" target="_blank" rel="noopener">开源项目</a>
+      <a class="btn btn-rose btn-nav" href="https://github.com/guguli685-creator/Keyo/releases/download/v1.71/Keyo-v1.71.apk">下载 APK</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div>
+      <span class="pill"><i></i>最新版本 v1.71 · 开源免费</span>
+      <h1>密码只存手机，<br><span class="rose">不上云。</span></h1>
+      <p class="lead">Keyo 是极简本地密码库。密码、验证码、卡片与通行密钥整库加密存在你的手机里——无账号、无服务器，数据不经过任何人的手。</p>
+      <div class="cta">
+        <a class="btn btn-rose btn-big" href="https://github.com/guguli685-creator/Keyo/releases/download/v1.71/Keyo-v1.71.apk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 20h16"/></svg>
+          下载安装包
+        </a>
+        <a class="btn btn-ghost btn-big" href="https://github.com/guguli685-creator/Keyo" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+          GitHub 开源地址
+        </a>
+      </div>
+      <p class="hero-note">Android 8.0 及以上 · 约 <b>0.8 MB</b> · 覆盖安装保留数据</p>
+      <div class="ticks">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>整库 AES-256-GCM</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>无账号无服务器</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>MIT 开源</span>
+      </div>
+    </div>
+
+    <div class="phone-zone" aria-hidden="true">
+      <div class="float-tag tag-a">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        整库加密
+      </div>
+      <div class="float-tag tag-b">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19.4" r="1.3" fill="currentColor" stroke="none"/></svg>
+        离线同步 · 不经服务器
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <div class="status"><span>10:37</span><span>5G ▂▄▆</span></div>
+          <h3>密码</h3>
+          <div class="search">⌕&nbsp; 搜索账号、网站…</div>
+          <div class="chips"><span class="chip on">全部</span><span class="chip">常用</span><span class="chip">工作</span></div>
+          <div class="item"><span class="avatar a1">G</span><span><b>GitHub</b><small>github.com</small></span><span class="dots">···</span></div>
+          <div class="item"><span class="avatar a2">微</span><span><b>微信</b><small>手机号登录</small></span><span class="dots">···</span></div>
+          <div class="code-card">
+            <small>Google 验证器 · 动态码</small>
+            <div class="code">483 920</div>
+            <div class="bar"><i></i></div>
+          </div>
+          <div class="item"><span class="avatar a3">银</span><span><b>银行卡</b><small>尾号 6688</small></span><span class="dots">···</span></div>
+          <div class="item"><span class="avatar a4">邮</span><span><b>邮箱</b><small>通行密钥已绑定</small></span><span class="dots">···</span></div>
+          <div class="dock">
+            <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>密码</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.8v5.4c0 4.5 3 7.7 7 9.3 4-1.6 7-4.8 7-9.3V5.8Z"/><path d="m9 11.6 2.2 2.2L15.4 9.6"/></svg></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="14" r="4.5"/><path d="m11.2 10.8 8.3-8.3M16 6l3 3M13.5 8.5l2.5 2.5"/></svg></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 功能 -->
+  <section id="features">
+    <div class="sec-head">
+      <h2>一个软件，管好全部凭证</h2>
+      <p>六大模块装进悬浮栏，点哪用哪。界面跟随壁纸动态取色，图标颜色也跟着变。</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>密码</h3><p>账号、手机号、密码、网址、多备注、分类文件夹与条目头像，找起来一眼定位。</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.8v5.4c0 4.5 3 7.7 7 9.3 4-1.6 7-4.8 7-9.3V5.8Z"/><path d="m9 11.6 2.2 2.2L15.4 9.6"/></svg></div>
+        <h3>验证器</h3><p>扫码、图片、粘贴链接、手动添加都行，谷歌迁移码和点链接导入一并支持。</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="14" r="4.5"/><path d="m11.2 10.8 8.3-8.3M16 6l3 3M13.5 8.5l2.5 2.5"/></svg></div>
+        <h3>通行密钥</h3><p>Android 14+ 系统通行密钥提供方，私钥只存在加密保险箱里，永不显示。</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></div>
+        <h3>卡包</h3><p>银行卡与其他卡片集中保管，支持扫码填充，尾号一眼可见。</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>生成器</h3><p>密码学安全随机生成，长度滑一滑或双击直接输，强密码随手就来。</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0"/><circle cx="12" cy="19.4" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+        <h3>离线同步</h3><p>两台手机同一 Wi-Fi 直连，扫码配对加确认码核对，全程不经服务器。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 安全 -->
+  <section id="security" style="padding-top:6px">
+    <div class="security">
+      <h2>安全，不靠承诺，靠结构</h2>
+      <p class="sub">没有服务器，就没有服务器被攻破这回事。你的主密码在手机本地派生密钥，整库加密成一个文件——换手机时，凭主密码和备份文件就能恢复。</p>
+      <div class="flow">
+        <div class="step"><b>主密码</b><small>只在你脑子里</small></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>PBKDF2-HMAC-SHA256</b><small>310,000 次派生</small></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>AES-256-GCM</b><small>整库加密</small></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>单个保险箱文件</b><small>只存在你的手机</small></div>
+      </div>
+      <div class="sec-grid">
+        <div><b>加密与明文分开</b><p>导出分加密、不加密两类，一眼分清。加密导出默认关闭，必须你手动开启。</p></div>
+        <div><b>隐藏账号</b><p>开启后卡片只剩名称，截图分享不露账号；最近任务预览也一并遮罩。</p></div>
+        <div><b>导入不重复</b><p>同一份备份导几次都自动合并，不产生重复条目，旧备份也不会覆盖新密码。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载 -->
+  <section class="download" id="download">
+    <img src="keyo-logo.svg" alt="Keyo 图标">
+    <h2>把密码，拿回自己手里</h2>
+    <p>免费、开源、无广告、无统计。下载安装包，或去 GitHub 看源码、提建议。</p>
+    <div class="cta">
+      <a class="btn btn-rose btn-big" href="https://github.com/guguli685-creator/Keyo/releases/download/v1.71/Keyo-v1.71.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 20h16"/></svg>
+        下载 Keyo v1.71
+      </a>
+      <a class="btn btn-ghost btn-big" href="https://github.com/guguli685-creator/Keyo" target="_blank" rel="noopener">开源项目地址</a>
+    </div>
+    <p class="dl-meta">历史版本与校验文件见 <a href="https://github.com/guguli685-creator/Keyo/releases" target="_blank" rel="noopener">GitHub Releases</a> · 卸载会删除本机保险箱，请先导出备份</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#"><img src="keyo-logo.svg" alt="">Keyo</a>
+    <span>作者 宋知意 · MIT 开源</span>
+    <nav class="foot-links">
+      <a href="https://github.com/guguli685-creator/Keyo" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/guguli685-creator/Keyo/releases" target="_blank" rel="noopener">下载</a>
+      <a href="https://github.com/guguli685-creator/Keyo/blob/main/README.en.md" target="_blank" rel="noopener">English</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
