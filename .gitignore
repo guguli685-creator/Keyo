@@ -1,0 +1,17 @@
+# Build output
+build/
+*.apk
+
+# Downloaded dependencies (fetched by build.sh)
+libs/*.jar
+libs/*.aar
+
+# Signing keys — never commit
+*.keystore
+*.jks
+*.pem
+*.key
+
+# Local files
+.DS_Store
+*.log

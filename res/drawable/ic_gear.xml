@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 设置：标准 8 齿线条齿轮+中心孔 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24"
+    android:tint="#FF000000">
+    <path android:strokeColor="#FF000000" android:strokeWidth="1.9"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:fillColor="#00000000" android:pathData="M10.13,5.46 L10.49,3.43 L13.51,3.43 L13.87,5.46 L15.30,6.05 L16.99,4.87 L19.13,7.01 L17.95,8.70 L18.54,10.13 L20.57,10.49 L20.57,13.51 L18.54,13.87 L17.95,15.30 L19.13,16.99 L16.99,19.13 L15.30,17.95 L13.87,18.54 L13.51,20.57 L10.49,20.57 L10.13,18.54 L8.70,17.95 L7.01,19.13 L4.87,16.99 L6.05,15.30 L5.46,13.87 L3.43,13.51 L3.43,10.49 L5.46,10.13 L6.05,8.70 L4.87,7.01 L7.01,4.87 L8.70,6.05 Z M12,9.1 A2.9,2.9 0 1,0 12,14.9 A2.9,2.9 0 1,0 12,9.1"/>
+</vector>

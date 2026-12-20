@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.jamie.passvault"
+    android:versionCode="81"
+    android:versionName="1.71">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT"
+        android:maxSdkVersion="28" />
+    <uses-feature android:name="android.hardware.fingerprint" android:required="false" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- 离线同步局域网直连：普通权限，打开应用不弹申请；
+         代码层强制只连私网/链路本地 IP，绝不连公网 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
+    <application
+        android:label="Keyo"
+        android:icon="@mipmap/ic_keyo_app"
+        android:roundIcon="@mipmap/ic_keyo_app"
+        android:allowBackup="false"
+        android:theme="@style/AppTheme">
+        <activity android:name=".MainActivity"
+            android:label="Keyo"
+            android:icon="@mipmap/ic_keyo_app"
+            android:roundIcon="@mipmap/ic_keyo_app"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|fontScale|locale|layoutDirection"
+            android:windowSoftInputMode="adjustResize">
+            <!-- 身份验证器链接导入：浏览器/备忘录点 otpauth:// 或谷歌迁移
+                 otpauth-migration:// 直接进 Keyo，解锁后确认再导入。
+                 只登记在 MainActivity 一处，12 个色档入口不重复登记，
+                 系统选择器里只出现一个 Keyo；进门后重定向到当前色档
+                 组件时链接随 extra 一并带过去，不丢。 -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="otpauth" />
+                <data android:scheme="otpauth-migration" />
+            </intent-filter>
+        </activity>
+        <!-- 桌面图标颜色：12 个真实 activity 子类多套预置色档（组件名沿用旧 alias），
+             默认青绿与原图标一致；系统层图标随当前色档，不再回落 application 青绿 -->
+        <activity android:name=".MainAliasTeal"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|fontScale|locale|layoutDirection"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/IconThemeTeal"
+            android:label="Keyo"
+            android:icon="@mipmap/ic_keyo_teal"
+            android:roundIcon="@mipmap/ic_keyo_teal"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".MainAliasPurple"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|fontScale|locale|layoutDirection"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/IconThemePurple"
+            android:label="Keyo"
+            android:icon="@mipmap/ic_keyo_purple"
+            android:roundIcon="@mipmap/ic_keyo_purple"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".MainAliasBlue"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|fontScale|locale|layoutDirection"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/IconThemeBlue"
+            android:label="Keyo"
+            android:icon="@mipmap/ic_keyo_blue"
+            android:roundIcon="@mipmap/ic_keyo_blue"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".MainAliasGreen"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|fontScale|locale|layoutDirection"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/IconThemeGreen"
+            android:label="Keyo"
+            android:icon="@mipmap/ic_keyo_green"
+            android:roundIcon="@mipmap/ic_keyo_green"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".MainAliasRose"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|fontScale|locale|layoutDirection"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/IconThemeRose"
+            android:label="Keyo"
+            android:icon="@mipmap/ic_keyo_rose"
+            android:roundIcon="@mipmap/ic_keyo_rose"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".MainAliasOrange"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|fontScale|locale|layoutDirection"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/IconThemeOrange"
+            android:label="Keyo"
+            android:icon="@mipmap/ic_keyo_orange"
+            android:roundIcon="@mipmap/ic_keyo_orange"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".MainAliasPink"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|fontScale|locale|layoutDirection"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/IconThemePink"
+            android:label="Keyo"
+            android:icon="@mipmap/ic_keyo_pink"
+            android:roundIcon="@mipmap/ic_keyo_pink"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".MainAliasRed"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|fontScale|locale|layoutDirection"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/IconThemeRed"
+            android:label="Keyo"
+            android:icon="@mipmap/ic_keyo_red"
+            android:roundIcon="@mipmap/ic_keyo_red"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".MainAliasCyan"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|fontScale|locale|layoutDirection"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/IconThemeCyan"
+            android:label="Keyo"
+            android:icon="@mipmap/ic_keyo_cyan"
+            android:roundIcon="@mipmap/ic_keyo_cyan"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".MainAliasIndigo"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|fontScale|locale|layoutDirection"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/IconThemeIndigo"
+            android:label="Keyo"
+            android:icon="@mipmap/ic_keyo_indigo"
+            android:roundIcon="@mipmap/ic_keyo_indigo"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".MainAliasBrown"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|fontScale|locale|layoutDirection"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/IconThemeBrown"
+            android:label="Keyo"
+            android:icon="@mipmap/ic_keyo_brown"
+            android:roundIcon="@mipmap/ic_keyo_brown"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".MainAliasSlate"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|fontScale|locale|layoutDirection"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/IconThemeSlate"
+            android:label="Keyo"
+            android:icon="@mipmap/ic_keyo_slate"
+            android:roundIcon="@mipmap/ic_keyo_slate"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <service android:name=".PassvaultAutofillService"
+            android:label="Keyo"
+            android:exported="true"
+            android:permission="android.permission.BIND_AUTOFILL_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.autofill.AutofillService" />
+            </intent-filter>
+            <meta-data android:name="android.autofill"
+                android:resource="@xml/autofill_service" />
+        </service>
+        <!-- 通行密钥提供方（Android 14+）：系统选择器选中 Keyo 后
+             进确认页解锁再创建/签名；低版本系统忽略该 service。 -->
+        <service android:name=".PasskeyCredentialProviderService"
+            android:label="Keyo"
+            android:icon="@mipmap/ic_keyo_app"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.BIND_CREDENTIAL_PROVIDER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.credentials.CredentialProviderService" />
+            </intent-filter>
+            <meta-data android:name="android.credentials.provider"
+                android:resource="@xml/credential_provider" />
+        </service>
+        <activity android:name=".PasskeyActionActivity"
+            android:label="Keyo"
+            android:icon="@mipmap/ic_keyo_app"
+            android:roundIcon="@mipmap/ic_keyo_app"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|fontScale|locale|layoutDirection"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+            <activity android:name=".ScanActivity"
+            android:label="Keyo"
+            android:icon="@mipmap/ic_keyo_app"
+            android:roundIcon="@mipmap/ic_keyo_app"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+    </application>
+</manifest>

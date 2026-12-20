@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 分类文件夹线条图标，1.9 线宽与全 app 图标体系一致 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24"
+    android:tint="#FF000000">
+    <path android:strokeColor="#FF000000" android:strokeWidth="1.9"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:fillColor="#00000000" android:pathData="M5.5,8 h13 l-1,11 a2,2 0 0,1 -2,1.8 H8.5 a2,2 0 0,1 -2,-1.8 Z M9,10.5 V6.8 a3,3 0 0,1 6,0 v3.7"/>
+</vector>

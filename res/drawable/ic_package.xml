@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 恢复包：打包盒+钥匙孔，线条风统一 1.9 线宽 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24"
+    android:tint="#FF000000">
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M4,8.2 L12,4.2 L20,8.2 V15.8 L12,19.8 L4,15.8 Z M4,8.2 L12,12.2 L20,8.2 M12,12.2 V19.8 M12,14.6 v1.7"/>
+</vector>

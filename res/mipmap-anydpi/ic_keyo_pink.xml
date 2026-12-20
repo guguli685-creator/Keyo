@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- legacy 回落（非 v26 配置）：白底猫耳钥匙，与自适应图标同形，
+     防系统应用信息页走 legacy/round 路径时回落古老/通用图标 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/ic_keyo_background" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/ic_keyo_fg_pink" />
+</layer-list>

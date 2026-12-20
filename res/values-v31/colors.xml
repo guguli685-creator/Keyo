@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- application 图标前景随壁纸动态色（system_accent1_600 深一档，白底可读）：
+         HyperOS 指纹框取 application 图标，这样框内图标随动态色变，不再青绿 -->
+    <color name="ic_keyo_foreground_color">@android:color/system_accent1_600</color>
+</resources>

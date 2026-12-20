@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_keyo_background">#FFFFFF</color>
+    <!-- application 图标前景色：API 31+ 在 values-v31 改走系统动态色，
+         指纹框/应用信息页取 application 图标时随壁纸变色，不再写死青绿 -->
+    <color name="ic_keyo_foreground_color">#0A5A48</color>
+</resources>

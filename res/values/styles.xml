@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- 基础强调色走图标前景色：API 31+ 系统动态色，不写死青绿；
+             色档入口/BioOverlay 各自覆盖为色档色 -->
+        <item name="android:colorAccent">@color/ic_keyo_foreground_color</item>
+        <item name="android:colorControlActivated">@color/ic_keyo_foreground_color</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">#FFFFFF</item>
+    </style>
+    <!-- 指纹框强调色跟随图标色档：12 套 overlay 只在弹 BiometricPrompt 时
+         经 ContextThemeWrapper 应用，不污染主界面。色值 = 图标色白字达标版，
+         与解锁页主按钮同一派生（IconPalette.buttonColor）。 -->
+    <style name="BioOverlayTeal" parent="AppTheme">
+        <item name="android:colorAccent">#0A5A48</item>
+        <item name="android:colorControlActivated">#0A5A48</item>
+        <item name="android:colorControlHighlight">#330A5A48</item>
+    </style>
+    <style name="BioOverlayPurple" parent="AppTheme">
+        <item name="android:colorAccent">#6750A4</item>
+        <item name="android:colorControlActivated">#6750A4</item>
+        <item name="android:colorControlHighlight">#336750A4</item>
+    </style>
+    <style name="BioOverlayBlue" parent="AppTheme">
+        <item name="android:colorAccent">#0B57D0</item>
+        <item name="android:colorControlActivated">#0B57D0</item>
+        <item name="android:colorControlHighlight">#330B57D0</item>
+    </style>
+    <style name="BioOverlayGreen" parent="AppTheme">
+        <item name="android:colorAccent">#386A20</item>
+        <item name="android:colorControlActivated">#386A20</item>
+        <item name="android:colorControlHighlight">#33386A20</item>
+    </style>
+    <style name="BioOverlayRose" parent="AppTheme">
+        <item name="android:colorAccent">#984061</item>
+        <item name="android:colorControlActivated">#984061</item>
+        <item name="android:colorControlHighlight">#33984061</item>
+    </style>
+    <style name="BioOverlayOrange" parent="AppTheme">
+        <item name="android:colorAccent">#C34500</item>
+        <item name="android:colorControlActivated">#C34500</item>
+        <item name="android:colorControlHighlight">#33C34500</item>
+    </style>
+    <style name="BioOverlayPink" parent="AppTheme">
+        <item name="android:colorAccent">#C2185B</item>
+        <item name="android:colorControlActivated">#C2185B</item>
+        <item name="android:colorControlHighlight">#33C2185B</item>
+    </style>
+    <style name="BioOverlayRed" parent="AppTheme">
+        <item name="android:colorAccent">#B3261E</item>
+        <item name="android:colorControlActivated">#B3261E</item>
+        <item name="android:colorControlHighlight">#33B3261E</item>
+    </style>
+    <style name="BioOverlayCyan" parent="AppTheme">
+        <item name="android:colorAccent">#007984</item>
+        <item name="android:colorControlActivated">#007984</item>
+        <item name="android:colorControlHighlight">#33007984</item>
+    </style>
+    <style name="BioOverlayIndigo" parent="AppTheme">
+        <item name="android:colorAccent">#3949AB</item>
+        <item name="android:colorControlActivated">#3949AB</item>
+        <item name="android:colorControlHighlight">#333949AB</item>
+    </style>
+    <style name="BioOverlayBrown" parent="AppTheme">
+        <item name="android:colorAccent">#6D4C41</item>
+        <item name="android:colorControlActivated">#6D4C41</item>
+        <item name="android:colorControlHighlight">#336D4C41</item>
+    </style>
+    <style name="BioOverlaySlate" parent="AppTheme">
+        <item name="android:colorAccent">#455A64</item>
+        <item name="android:colorControlActivated">#455A64</item>
+        <item name="android:colorControlHighlight">#33455A64</item>
+    </style>
+
+    <!-- 色档入口主题：启动 splash 图标与强调色随当前色档（真实 activity 各自一套）。
+         windowSplashScreenAnimatedIcon 为 API 31+ 属性，旧系统忽略、走 activity icon。 -->
+    <style name="IconThemeTeal" parent="AppTheme">
+        <item name="android:colorAccent">#0A5A48</item>
+        <item name="android:colorControlActivated">#0A5A48</item>
+        <item name="android:colorControlHighlight">#330A5A48</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_keyo_teal</item>
+        <item name="android:windowSplashScreenBackground">#FFFFFF</item>
+    </style>
+    <style name="IconThemePurple" parent="AppTheme">
+        <item name="android:colorAccent">#6750A4</item>
+        <item name="android:colorControlActivated">#6750A4</item>
+        <item name="android:colorControlHighlight">#336750A4</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_keyo_purple</item>
+        <item name="android:windowSplashScreenBackground">#FFFFFF</item>
+    </style>
+    <style name="IconThemeBlue" parent="AppTheme">
+        <item name="android:colorAccent">#0B57D0</item>
+        <item name="android:colorControlActivated">#0B57D0</item>
+        <item name="android:colorControlHighlight">#330B57D0</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_keyo_blue</item>
+        <item name="android:windowSplashScreenBackground">#FFFFFF</item>
+    </style>
+    <style name="IconThemeGreen" parent="AppTheme">
+        <item name="android:colorAccent">#386A20</item>
+        <item name="android:colorControlActivated">#386A20</item>
+        <item name="android:colorControlHighlight">#33386A20</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_keyo_green</item>
+        <item name="android:windowSplashScreenBackground">#FFFFFF</item>
+    </style>
+    <style name="IconThemeRose" parent="AppTheme">
+        <item name="android:colorAccent">#984061</item>
+        <item name="android:colorControlActivated">#984061</item>
+        <item name="android:colorControlHighlight">#33984061</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_keyo_rose</item>
+        <item name="android:windowSplashScreenBackground">#FFFFFF</item>
+    </style>
+    <style name="IconThemeOrange" parent="AppTheme">
+        <item name="android:colorAccent">#C34500</item>
+        <item name="android:colorControlActivated">#C34500</item>
+        <item name="android:colorControlHighlight">#33C34500</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_keyo_orange</item>
+        <item name="android:windowSplashScreenBackground">#FFFFFF</item>
+    </style>
+    <style name="IconThemePink" parent="AppTheme">
+        <item name="android:colorAccent">#C2185B</item>
+        <item name="android:colorControlActivated">#C2185B</item>
+        <item name="android:colorControlHighlight">#33C2185B</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_keyo_pink</item>
+        <item name="android:windowSplashScreenBackground">#FFFFFF</item>
+    </style>
+    <style name="IconThemeRed" parent="AppTheme">
+        <item name="android:colorAccent">#B3261E</item>
+        <item name="android:colorControlActivated">#B3261E</item>
+        <item name="android:colorControlHighlight">#33B3261E</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_keyo_red</item>
+        <item name="android:windowSplashScreenBackground">#FFFFFF</item>
+    </style>
+    <style name="IconThemeCyan" parent="AppTheme">
+        <item name="android:colorAccent">#007984</item>
+        <item name="android:colorControlActivated">#007984</item>
+        <item name="android:colorControlHighlight">#33007984</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_keyo_cyan</item>
+        <item name="android:windowSplashScreenBackground">#FFFFFF</item>
+    </style>
+    <style name="IconThemeIndigo" parent="AppTheme">
+        <item name="android:colorAccent">#3949AB</item>
+        <item name="android:colorControlActivated">#3949AB</item>
+        <item name="android:colorControlHighlight">#333949AB</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_keyo_indigo</item>
+        <item name="android:windowSplashScreenBackground">#FFFFFF</item>
+    </style>
+    <style name="IconThemeBrown" parent="AppTheme">
+        <item name="android:colorAccent">#6D4C41</item>
+        <item name="android:colorControlActivated">#6D4C41</item>
+        <item name="android:colorControlHighlight">#336D4C41</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_keyo_brown</item>
+        <item name="android:windowSplashScreenBackground">#FFFFFF</item>
+    </style>
+    <style name="IconThemeSlate" parent="AppTheme">
+        <item name="android:colorAccent">#455A64</item>
+        <item name="android:colorControlActivated">#455A64</item>
+        <item name="android:colorControlHighlight">#33455A64</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_keyo_slate</item>
+        <item name="android:windowSplashScreenBackground">#FFFFFF</item>
+    </style>
+</resources>
