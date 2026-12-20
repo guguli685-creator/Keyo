@@ -1,78 +1,138 @@
+<div align="center">
+
+<img src="docs/keyo-logo.svg" width="112" height="112" alt="Keyo 猫耳钥匙图标">
+
 # Keyo
 
-极简本地密码库 · A minimal local password vault for Android
+### 极简本地密码库
 
-Keyo 管理密码、验证码、卡片和通行密钥。数据只存本机：无账号、无服务器、无云同步、不上传。界面为 Material 3 Expressive 悬浮栏，纯 Java 手写 UI，无 Gradle 构建。
+**密码、验证码、卡片、通行密钥——只存你的手机，不上云。**
 
-Keyo manages passwords, verification codes, cards, and passkeys. Everything stays on the device: no account, no server, no cloud sync, no uploads. The UI is a hand-written Material 3 Expressive floating bar in pure Java, built without Gradle.
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square&logo=android&logoColor=white)](#构建)
+[![Version](https://img.shields.io/badge/version-1.71-b83a5e?style=flat-square)](#下载)
+[![Java](https://img.shields.io/badge/Java-pure%20Java-f89820?style=flat-square&logo=openjdk&logoColor=white)](#项目结构)
+[![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Local first](https://img.shields.io/badge/data-local%20only-2ea44f?style=flat-square)](#隐私与联网)
 
-## 功能 / Features
+[下载](#下载) · [功能](#功能) · [安全](#安全模型) · [隐私](#隐私与联网) · [构建](#构建) · [English](#english)
 
-- **密码 / Passwords**：账号、手机号、密码、网址、多备注、分类文件夹、收藏、条目头像
-- **验证器 / Authenticator**：TOTP 扫码、图片、粘贴 `otpauth://` 链接、手动添加、Google 迁移码、点链接直达导入
-- **通行密钥 / Passkeys**：Android 14+ 系统 Credential Manager 提供方，私钥只存整库加密内
-- **卡包 / Cards**：银行卡等卡片记录，扫码填充
-- **生成器 / Generator**：密码学安全随机（`SecureRandom`），长度可滑可输
-- **系统自动填充 / Autofill**：字段识别、域名与包名匹配、鉴权后填充、保存捕获
-- **离线同步 / Offline sync**：同一 Wi-Fi 两台手机直连，扫码配对、双机核对确认码，不经服务器
-- **导入导出 / Import & export**：CSV / Bitwarden JSON 明文与加密两种；导入重复自动合并（较新备份更新、旧备份不回滚）
-- **导出加密 / Encrypted export**：开关默认关、手动开启；随机生成的隐藏凭证一证永证，导入自动解密
-- **隐藏账号 / Hidden accounts**：卡片只剩名称，可正常截图，最近任务预览遮罩
-- 动态色彩、深色、图标跟随动态壁纸、四语（中/英/日/韩）、跟随系统字体
+</div>
 
-## 安全模型 / Security model
+---
 
-- 整库单个加密文件：主密码经 **PBKDF2-HMAC-SHA256（310,000 次）** 派生 256 位密钥，**AES-256-GCM** 加密，不绑定设备密钥，换机凭主密码可恢复。
-- 加密导出文件（`.keyo`）为 AES-128-GCM，凭证随机生成且锁定不可编辑；旧版 AES-256 容器导入仍兼容。
-- 离线同步：临时 ECDH P-256 + 二维码一次性密钥，HKDF 派生会话密钥，AES-256-GCM 分帧传输，只连私网/链路本地地址。
-- 通行密钥私钥只存在整库加密内，界面永不显示或复制。
-- 明文 CSV/JSON 导出包含密码与通行密钥私钥，**等同密码**，请妥善保管，不要发给任何人。
-- 恢复包 `Keyo-package.zip` 内含名为 `key` 的凭证文本，同样等同密码。
+## Keyo 是什么？
 
-The whole vault is one encrypted file: the master password goes through **PBKDF2-HMAC-SHA256 (310,000 iterations)** to derive a 256-bit key, encrypted with **AES-256-GCM**, not bound to the device key. Encrypted exports (`.keyo`) use AES-128-GCM with a randomly generated, locked credential. Offline sync uses ephemeral ECDH P-256 plus a one-time QR secret, HKDF, and AES-256-GCM framing, private-network addresses only. Plaintext CSV/JSON exports contain passwords and passkey private keys — treat them as passwords.
+Keyo 是一款 Android 本地密码管理器。它没有账号系统，也没有服务器：所有数据都加密保存在手机里，换机靠导出备份或局域网离线同步。
 
-## 联网说明 / Network use
+| 你关心的事 | Keyo 的做法 |
+| --- | --- |
+| 数据存在哪里？ | 只存本机，整库加密成一个文件 |
+| 要不要注册账号？ | 不用，没有账号系统 |
+| 会不会上传服务器？ | 不会，没有服务器和云同步 |
+| 换手机怎么办？ | 导出加密备份，或同一 Wi-Fi 离线同步 |
+| 忘记主密码怎么办？ | 无法找回——这是本地加密的代价，请务必记牢并做好备份 |
 
-Keyo 声明了 `INTERNET` 普通权限（打开应用不弹申请），只有两个用户主动触发的联网点：
+## 下载
 
-1. 离线同步连接同一 Wi-Fi 的另一台手机（强制私网地址，路由器断外网也能传）。
-2. 通行密钥登录原生 App 时，请求该网站的 `/.well-known/assetlinks.json` 做归属校验，不带库内数据。
+前往 [Releases](https://github.com/guguli685-creator/Keyo/releases) 下载最新 APK。
 
-没有广告、统计或崩溃上报 SDK。
+> [!NOTE]
+> 当前 APK 使用本地 debug 签名发布，适合个人使用和测试。覆盖安装新版会保留数据；卸载会删除本机保险箱，卸载前请先导出备份。
 
-Keyo declares the normal `INTERNET` permission for exactly two user-triggered cases: offline sync to another phone on the same Wi-Fi (private addresses only), and fetching a site's `assetlinks.json` to verify passkey ownership for native apps. No ads, analytics, or crash-reporting SDKs.
+## 功能
 
-## 已知限制 / Known limitations
+| 模块 | 能做什么 |
+| --- | --- |
+| 🔐 **密码** | 账号、手机号、密码、网址、多备注、分类文件夹、收藏、条目头像 |
+| 🛡️ **验证器** | TOTP 扫码、相册识别、粘贴链接、手动添加、Google 迁移码、点链接直达导入 |
+| 🔑 **通行密钥** | Android 14+ 系统 Credential Manager 提供方，私钥只存整库加密内 |
+| 💳 **卡包** | 银行卡等卡片记录，支持扫码填充 |
+| ✨ **生成器** | 密码学安全随机生成，长度可滑动也可双击输入 |
+| ⌨️ **自动填充** | 系统自动填充，识别账号/密码/手机号字段，鉴权后填充 |
+| 📶 **离线同步** | 同一 Wi-Fi 两台手机直连，扫码配对、双机核对确认码 |
+| 📦 **导入导出** | CSV / Bitwarden JSON，加密与明文分开；导入重复自动合并 |
+| 🙈 **隐藏账号** | 卡片只显示名称，可以放心截图，最近任务预览也会遮罩 |
 
-- 通行密钥创建/登录依赖系统 Credential Manager 与 OEM 实现；部分国行系统（如 HyperOS）可能把原生 App 的请求路由到自带密码管理器，Keyo 无法绕过系统拦截。
-- 无云备份、WebDAV 或 KeePass kdbx 支持；备份靠导出文件与离线同步。
-- 银行卡不支持 OCR。
+界面是 Material 3 Expressive 悬浮栏，纯 Java 手写 UI。支持动态色彩、深色模式、图标跟随壁纸、中/英/日/韩四语和跟随系统字体。
 
-Passkey creation/sign-in depends on the system Credential Manager and OEM behavior; some OEM builds route native-app requests to their built-in password manager, which Keyo cannot bypass. No cloud backup, WebDAV, or KeePass kdbx yet.
+## 安全模型
 
-## 构建 / Build
+```mermaid
+flowchart LR
+    A["主密码"] --> B["PBKDF2-HMAC-SHA256<br/>310,000 次"]
+    B --> C["256 位密钥"]
+    C --> D["AES-256-GCM<br/>整库加密"]
+    D --> E["手机内的<br/>单个保险箱文件"]
+```
 
-需要 JDK 17+、Android SDK platform 34 与 build-tools 34.0.0、Python 3、curl 或 wget。
+- **整库加密**：AES-256-GCM，不绑定设备密钥，换机凭主密码即可恢复。
+- **加密导出**：`.keyo` 文件使用 AES-128-GCM，凭证随机生成且锁定不可编辑；开关默认关，必须手动开启。
+- **一证永证**：隐藏凭证只在设置里管理，导入加密备份时自动解密，不出现在密码列表中。
+- **离线同步**：临时 ECDH P-256 + 二维码一次性密钥，经 HKDF 派生会话密钥，AES-256-GCM 分帧传输，只连接私网地址。
+- **通行密钥**：私钥只存在整库加密内，界面永不显示或复制。
+- **随机生成**：密码、盐、IV 和凭证全部使用系统 `SecureRandom`。
+
+> [!WARNING]
+> 明文 CSV / JSON 导出包含密码和通行密钥私钥，**等同密码本身**。恢复包 `Keyo-package.zip` 里的 `key` 文件也一样。请妥善保管，不要发给任何人，也不要截图外传。
+
+## 隐私与联网
+
+Keyo 声明了 `INTERNET` 普通权限（打开应用不会弹申请），但只有两个你主动触发的联网点：
+
+| 场景 | 连到哪里 | 传什么 |
+| --- | --- | --- |
+| 离线同步 | 同一 Wi-Fi 的另一台手机 | 加密后的同步数据，不经服务器 |
+| 通行密钥校验 | 目标网站的 `assetlinks.json` | 只读公开校验文件，不带库内数据 |
+
+除此之外没有广告、统计、崩溃上报或任何第三方 SDK 在后台联网。
+
+## 已知限制
+
+- 通行密钥依赖系统 Credential Manager 和手机厂商实现。部分系统（例如国行 HyperOS）可能把原生 App 的请求交给自带密码管理器，Keyo 无法绕过系统拦截。
+- 暂不支持云备份、WebDAV 和 KeePass `kdbx`。
+- 银行卡暂不支持 OCR 识别。
+- 主密码忘记后无法找回，也没有后门。
+
+## 构建
+
+需要：JDK 17+、Android SDK platform 34、build-tools 34.0.0、Python 3、curl 或 wget。
 
 ```bash
-export ANDROID_HOME="$HOME/Android/Sdk"   # 按你的 SDK 路径修改
+git clone https://github.com/guguli685-creator/Keyo.git
+cd Keyo
+export ANDROID_HOME="$HOME/Android/Sdk"  # 改成你的 SDK 路径
 bash build.sh
 ```
 
-`build.sh` 会从 Maven Central / Google Maven 下载第三方依赖到 `libs/` 并校验 SHA-256，然后用 aapt2 / javac / d8 / apksigner 手工打包，产出 `passvault.apk`（本地 debug 签名）。正式发布请用自己的签名钥匙，**不要把签名钥匙提交到仓库**。
+`build.sh` 会自动完成这些事：
 
-Requires JDK 17+, Android SDK platform 34 + build-tools 34.0.0, Python 3, and curl or wget. `build.sh` downloads pinned dependencies into `libs/` with SHA-256 verification and packages the APK manually (aapt2 / javac / d8 / apksigner) with a local debug signature. Use your own keystore for releases and never commit signing keys.
+1. 从 Maven Central / Google Maven 下载固定版本的第三方依赖到 `libs/`，并校验 SHA-256。
+2. 用 `aapt2`、`javac`、`d8` 手工打包，不依赖 Gradle。
+3. 用本地 debug 签名产出 `passvault.apk`。
 
-## 项目结构 / Layout
+正式发布请换成自己的签名钥匙。**签名钥匙不要提交到仓库。**
 
-- `src/com/jamie/passvault/` — 全部源码（纯 Java，手写 UI）
-- `res/`、`assets/` — 资源与特权浏览器名单
-- `tests/` — 离线测试 harness
-- `build.sh` — 手工构建脚本
-- `stable-ids.txt` — 固化的资源 ID，避免版本间漂移
+## 项目结构
 
-## 许可证 / License
+```text
+Keyo/
+├── src/com/jamie/passvault/   # 全部源码，纯 Java、手写 UI
+├── res/                       # Android 资源
+├── assets/                    # 通行密钥特权浏览器名单等
+├── tests/                     # 离线测试 harness
+├── docs/                      # README 图片等文档资源
+├── build.sh                   # 手工构建脚本
+└── stable-ids.txt             # 固化的资源 ID，避免版本间漂移
+```
+
+## English
+
+Keyo is a minimal, local-only password vault for Android. It manages passwords, TOTP codes, cards, and passkeys with no account, no server, and no cloud sync. The vault is a single AES-256-GCM encrypted file whose key is derived from your master password with PBKDF2-HMAC-SHA256 (310,000 iterations). It supports system autofill, Android 14+ passkey provider integration, offline same-Wi-Fi sync, encrypted/plain CSV and Bitwarden JSON import/export with duplicate merging, hidden-account mode, dynamic color, and four languages.
+
+Download the APK from [Releases](https://github.com/guguli685-creator/Keyo/releases), or build it yourself with `bash build.sh` (JDK 17+, Android SDK 34).
+
+## 许可证
 
 [MIT](LICENSE) © 2026 Song Zhiyi（宋知意）
 
-第三方库见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+第三方库及许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
