@@ -9,7 +9,7 @@
 **密码、验证码、卡片、通行密钥——只存你的手机，不上云。**
 
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square&logo=android&logoColor=white)](#构建)
-[![Version](https://img.shields.io/badge/version-1.71-b83a5e?style=flat-square)](#下载)
+[![Version](https://img.shields.io/badge/version-1.72-b83a5e?style=flat-square)](#下载)
 [![Java](https://img.shields.io/badge/Java-pure%20Java-f89820?style=flat-square&logo=openjdk&logoColor=white)](#项目结构)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Local first](https://img.shields.io/badge/data-local%20only-2ea44f?style=flat-square)](#隐私与联网)
@@ -79,12 +79,13 @@ flowchart LR
 
 ## 隐私与联网
 
-Keyo 声明了 `INTERNET` 普通权限（打开应用不会弹申请），但只有两个你主动触发的联网点：
+Keyo 声明了 `INTERNET` 普通权限（打开应用不会弹申请），联网点只有以下三个：
 
 | 场景 | 连到哪里 | 传什么 |
 | --- | --- | --- |
 | 离线同步 | 同一 Wi-Fi 的另一台手机 | 加密后的同步数据，不经服务器 |
 | 通行密钥校验 | 目标网站的 `assetlinks.json` | 只读公开校验文件，不带库内数据 |
+| 检查更新 | GitHub 最新 Release 信息 | 只读公开版本号，有新版自动推送提醒，不带库内数据 |
 
 除此之外没有广告、统计、崩溃上报或任何第三方 SDK 在后台联网。
 

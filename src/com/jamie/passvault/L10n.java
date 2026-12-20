@@ -165,6 +165,29 @@ public class L10n {
         put("指纹验证失败", "Fingerprint verification failed", "指紋認証に失敗しました", "지문 인증 실패");
         put("离线同步只连私网；通行密钥只访问网站 assetlinks 校验", "Offline sync uses private networks only; passkeys only fetch site assetlinks for verification", "オフライン同期はプライベートネットワークのみ。パスキーは検証用にサイトの assetlinks のみ取得", "오프라인 동기화는 사설 네트워크만 사용하고, 패스키는 검증을 위해 사이트 assetlinks만 가져옵니다");
         put("离线同步与通行密钥网站校验，普通权限", "Offline sync and passkey site verification, normal permission", "オフライン同期とパスキーのサイト検証、通常権限", "오프라인 동기화 및 패스키 사이트 검증, 일반 권한");
+        put("版本 ", "Version ", "バージョン ", "버전 ");
+        put("作者宋知意", "By Song Zhiyi", "作者：宋知意", "작성자 송즈이");
+        put("有新版本会自动推送提醒", "New versions are pushed automatically", "新バージョンは自動で通知されます", "새 버전이 자동으로 알려집니다");
+        put("检查更新", "Check for updates", "アップデートを確認", "업데이트 확인");
+        put("项目地址", "Project page", "プロジェクトページ", "프로젝트 페이지");
+        put("检查中…", "Checking…", "確認中…", "확인 중…");
+        put("正在连接 GitHub…", "Connecting to GitHub…", "GitHub に接続中…", "GitHub에 연결 중…");
+        put("检查失败，请检查网络后重试", "Check failed. Check your network and retry.", "確認に失敗しました。ネットワークを確認して再試行してください。", "확인에 실패했습니다. 네트워크를 확인하고 다시 시도하세요.");
+        put("发现新版 ", "New version ", "新バージョン ", "새 버전 ");
+        put("去下载 ", "Download ", "ダウンロード ", "다운로드 ");
+        put("去下载", "Download", "ダウンロード", "다운로드");
+        put("已是最新版本", "You are on the latest version", "最新バージョンです", "최신 버전입니다");
+        put("打不开下载页面", "Cannot open the download page", "ダウンロードページを開けません", "다운로드 페이지를 열 수 없습니다");
+        put("软件更新", "Software update", "ソフトウェア更新", "소프트웨어 업데이트");
+        put("当前版本 ", "Current version ", "現在のバージョン ", "현재 버전 ");
+        put("稍后", "Later", "後で", "나중에");
+        put("更新通知", "Update notifications", "更新通知", "업데이트 알림");
+        put("有新版本时自动推送提醒，不发其他通知", "Pushes a reminder only when a new version is out", "新バージョンのときだけ通知します", "새 버전이 있을 때만 알립니다");
+        put("离线同步只连私网；通行密钥校验与检查更新只读公开信息", "Offline sync stays on private networks; passkey checks and update checks read public info only", "オフライン同期はプライベートネットワークのみ。パスキー検証と更新確認は公開情報のみ読みます", "오프라인 동기화는 사설 네트워크만 사용하고, 패스키 검증과 업데이트 확인은 공개 정보만 읽습니다");
+        put("离线同步、通行密钥校验与检查更新，普通权限", "Offline sync, passkey verification and update checks, normal permission", "オフライン同期、パスキー検証、更新確認、通常権限", "오프라인 동기화, 패스키 검증 및 업데이트 확인, 일반 권한");
+        put("有新版本时自动推送提醒", "Push reminder when a new version is out", "新バージョンを自動通知", "새 버전 자동 알림");
+        put("重启后保留每日更新检查", "Keeps the daily update check after reboot", "再起動後も毎日の更新確認を保持", "재부팅 후에도 매일 업데이트 확인 유지");
+        put("未声明：相册、存储、定位、通讯录等均未声明，无需授权。硬件特性（指纹、相机、闪光灯）声明为非必需，没有也能装。", "Not declared: photos, storage, location, contacts, etc. need no permission. Hardware features (fingerprint, camera, flash) are optional.", "未宣言：写真、ストレージ、位置情報、連絡先などは権限不要。ハードウェア機能（指紋、カメラ、フラッシュ）は任意です。", "선언 안 함: 사진, 저장소, 위치, 연락처 등은 권한이 필요 없습니다. 하드웨어 기능(지문, 카메라, 플래시)은 선택 사항입니다.");
         put("通行密钥提供方绑定，由系统授予", "Passkey provider binding, granted by the system", "パスキープロバイダーのバインド、システムが付与", "패스키 제공자 바인딩, 시스템에서 부여");
         put("打不开网址", "Couldn't open website", "ウェブサイトを開けません", "웹사이트를 열 수 없습니다");
         put("打不开相册", "Couldn't open photos", "写真を開けません", "사진을 열 수 없습니다");
@@ -457,7 +480,7 @@ public class L10n {
         put("系统", "System", "システム", "시스템");
         put("系统自动填充", "System autofill", "システム自動入力", "시스템 자동 채우기");
         put("主题、颜色、菜单栏", "Theme, color, menu bar", "テーマ、カラー、メニューバー", "테마, 색상, 메뉴 바");
-        put("作者宋知意 · 版本 1.71", "By Song Zhiyi · Version 1.71", "宋知意 · バージョン 1.71", "송즈이 · 버전 1.71");
+        put("作者宋知意 · 版本 1.72", "By Song Zhiyi · Version 1.72", "宋知意 · バージョン 1.72", "송즈이 · 버전 1.72");
         put("动画效果", "Animation effects", "アニメーション効果", "애니메이션 효과");
         put("隐藏账号", "Hide accounts", "アカウントを非表示", "계정 숨기기");
         put("正常显示", "Normal display", "通常表示", "일반 표시");
@@ -697,8 +720,8 @@ public class L10n {
                 + "指纹：仅开启指纹解锁时使用。\n"
                 + "相册与文件：经系统选择器读取你选中的内容，不申请相册/存储权限。\n"
                 + "自动填充：需在系统设置中手动开启。\n"
-                + "局域网与网络：离线同步仅连接同一 Wi-Fi 的设备；通行密钥为原生应用校验时只访问该网站的 assetlinks 文件，不上传库内容。\n\n"
-                + "作者：宋知意\n版本：1.71";
+                + "局域网与网络：离线同步仅连接同一 Wi-Fi 的设备；通行密钥为原生应用校验时只访问该网站的 assetlinks 文件；检查更新只读 GitHub 最新版本信息，有新版时自动推送提醒。都不上传库内容。\n\n"
+                + "作者：宋知意\n版本：1.72";
         }
         return "Keyo is a minimal local password vault.\n"
             + "Manage passwords, verification codes, cards, and passkeys. Data stays on this device and never goes through a server.\n\n"
@@ -714,8 +737,8 @@ public class L10n {
             + "Fingerprint: used only when fingerprint unlock is enabled.\n"
             + "Photos and files: read only what you select through the system picker; no photo or storage permission is requested.\n"
             + "Autofill: must be enabled manually in system settings.\n"
-            + "Network: offline sync connects only to a device on the same Wi-Fi; passkey verification for native apps fetches only that site’s assetlinks file and never uploads vault contents.\n\n"
-            + "By Song Zhiyi\nVersion 1.71";
+            + "Network: offline sync connects only to a device on the same Wi-Fi; passkey verification for native apps fetches only that site’s assetlinks file; update checks read only the latest GitHub release info and push a reminder when a new version is out. Vault contents are never uploaded.\n\n"
+            + "By Song Zhiyi\nVersion 1.72";
     }
 }
 

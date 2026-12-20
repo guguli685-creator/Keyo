@@ -80,7 +80,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Keyo 极简密码库 v1.71，作者宋知意。
+/** Keyo 极简密码库 v1.72，作者宋知意。
  *  M3 Expressive：大圆角 tonal 卡片 + 底部悬浮栏。 */
 public class MainActivity extends Activity {
     // M3E tonal palette（深青绿，区别于 Monica 的灰绿卡）
@@ -196,6 +196,7 @@ public class MainActivity extends Activity {
     static final int REQ_SCAN = 13, REQ_SCAN_FIELD = 14, REQ_IMAGE = 15;
     static final int REQ_AVATAR = 16, REQ_ENTRY_AVATAR = 17;
     static final int REQ_PRESET_IMPORT = 18;
+    boolean updateAutoStarted = false; // 本进程已安排自动检查更新
     EditText pendingScanField;
     String pendingScanMode = "totp";
     // 外部点开的 otpauth:// / otpauth-migration:// 链接：未解锁先存着，
@@ -2060,6 +2061,7 @@ public class MainActivity extends Activity {
 
     // ---------- 主界面 + 悬浮栏 ----------
     void showMain() {
+        maybeAutoUpdate();
         if (!navTabVisible(tab)) tab = visibleTabs()[0];
         lockShowing = false;
         overlayShowing = false;
@@ -6710,8 +6712,19 @@ public class MainActivity extends Activity {
                 this::openAutofillSettings),
                 lpM(-1, -2, 0, 0, 0, 10));
         c.addView(permissionRow(t("局域网 / 网络"), t("已授权"),
-                t("离线同步只连私网；通行密钥只访问网站 assetlinks 校验"),
+                t("离线同步只连私网；通行密钥校验与检查更新只读公开信息"),
                 this::openAppSettings),
+                lpM(-1, -2, 0, 0, 0, 10));
+        boolean notify = Build.VERSION.SDK_INT < 33
+                || checkSelfPermission(
+                        "android.permission.POST_NOTIFICATIONS")
+                        == PackageManager.PERMISSION_GRANTED;
+        c.addView(permissionRow(t("更新通知"),
+                notify ? t("已授权") : t("未授权"),
+                t("有新版本时自动推送提醒，不发其他通知"),
+                notify ? this::openAppSettings
+                        : () -> requestPermissions(new String[]{
+                                "android.permission.POST_NOTIFICATIONS"}, 42)),
                 lpM(-1, -2, 0, 0, 0, 10));
         c.addView(permissionRow(t("相册与文件"), t("无需授权"),
                 t("未声明相册/存储权限，经系统选择器只读你选中的内容"),
@@ -6725,7 +6738,9 @@ public class MainActivity extends Activity {
             {"CAMERA", t("相机扫码，运行时申请")},
             {"USE_BIOMETRIC", t("指纹 / 生物识别解锁")},
             {"USE_FINGERPRINT", t("旧系统指纹解锁（Android 9 及以下）")},
-            {"INTERNET", t("离线同步与通行密钥网站校验，普通权限")},
+            {"INTERNET", t("离线同步、通行密钥校验与检查更新，普通权限")},
+            {"POST_NOTIFICATIONS", t("有新版本时自动推送提醒")},
+            {"RECEIVE_BOOT_COMPLETED", t("重启后保留每日更新检查")},
             {"BIND_AUTOFILL_SERVICE",
                     t("自动填充服务绑定，由系统授予")},
             {"BIND_CREDENTIAL_PROVIDER_SERVICE",
@@ -6734,14 +6749,15 @@ public class MainActivity extends Activity {
         for (String[] d : declared)
             c.addView(permissionRow(d[0], t("已声明"), d[1],
                     this::openAppSettings), lpM(-1, -2, 0, 0, 0, 10));
-        c.addView(tv(t("未声明：相册、存储、定位、通讯录、通知等均未声明，无需授权。硬件特性（指纹、相机、闪光灯）声明为非必需，没有也能装。"),
+        c.addView(tv(t("未声明：相册、存储、定位、通讯录等均未声明，无需授权。硬件特性（指纹、相机、闪光灯）声明为非必需，没有也能装。"),
                 13, SUB, false), lpM(-2, -2, 4, 6, 4, 0));
         overlay(c);
     }
     @Override public void onRequestPermissionsResult(int req,
             String[] perms, int[] results) {
         super.onRequestPermissionsResult(req, perms, results);
-        if (req == 41 && permissionsPageOpen) permissionsPage();
+        if ((req == 41 || req == 42) && permissionsPageOpen)
+            permissionsPage();
     }
 
     java.util.List<SettingEntry> settingsEntries() {
@@ -6853,8 +6869,13 @@ public class MainActivity extends Activity {
                 false, false, this::permissionsPage));
         // —— 关于 ——
         list.add(new SettingEntry(t("关于"), R.drawable.ic_info, t("关于 Keyo"),
-                t("作者宋知意 · 版本 1.71"), "关于 版本 作者 宋知意 about version", false, false,
+                t("作者宋知意 · 版本 1.72"), "关于 版本 作者 宋知意 检查更新 更新 about version update", false, false,
                 this::aboutPage));
+        list.add(new SettingEntry(t("关于"), R.drawable.ic_link, t("项目地址"),
+                "github.com/guguli685-creator/Keyo",
+                "项目地址 GitHub 开源 仓库 源码 project github repository source", false, false,
+                () -> openUpdateUrl(
+                        "https://github.com/guguli685-creator/Keyo")));
         // 子页选项词：只在搜索时出现，组名即所在位置，点结果直达子页
         list.add(new SettingEntry(t("外观"), R.drawable.ic_dynamic, t("动态色彩"),
                 t("跟随壁纸颜色"), "动态色彩 壁纸 颜色 主题 外观 appearance dynamic wallpaper", false, true,
@@ -7486,11 +7507,32 @@ public class MainActivity extends Activity {
         pageCache[0] = null;
     }
 
-    /** 关于子页：正式说明全文，返回回设置页原滚动位置。 */
+    /** 关于子页：版本、作者、检查更新在顶部卡片，下接正式说明全文。 */
     void aboutPage() {
         overlayBackAction = null;
         LinearLayout c = col();
         c.addView(overlayHeader(t("关于")));
+        LinearLayout head = col();
+        head.setBackground(round(CARD2, 28));
+        head.setPadding(dp(24), dp(22), dp(24), dp(22));
+        head.setGravity(Gravity.CENTER_HORIZONTAL);
+        ImageView logo = icon(R.drawable.ic_keyo_mark, ACCENT, 64);
+        head.addView(logo, lpM(dp(64), dp(64), 0, 0, 0, 8));
+        TextView name = tv("Keyo", 26, INK, true);
+        name.setGravity(Gravity.CENTER);
+        head.addView(name, lpM(-1, -2, 0, 0, 0, 4));
+        TextView meta = tv(t("版本 ") + UpdateCheck.currentVersion(this)
+                + " · " + t("作者宋知意"), 14, SUB, false);
+        meta.setGravity(Gravity.CENTER);
+        head.addView(meta, lpM(-1, -2, 0, 0, 0, 6));
+        TextView status = tv(t("有新版本会自动推送提醒"),
+                13, SUB, false);
+        status.setGravity(Gravity.CENTER);
+        head.addView(status, lpM(-1, -2, 0, 0, 0, 14));
+        TextView check = pillButton(t("检查更新"), ACCENT, WHITE);
+        check.setOnClickListener(v -> checkUpdateManual(check, status));
+        head.addView(check, lp(-1, dp(52)));
+        c.addView(head, lpM(-1, -2, 0, 0, 0, 14));
         LinearLayout about = col();
         about.setBackground(round(CARD2, 28));
         about.setPadding(dp(24), dp(22), dp(24), dp(22));
@@ -7499,6 +7541,105 @@ public class MainActivity extends Activity {
         body.setLineSpacing(dp(4), 1f);
         about.addView(body);
         c.addView(about, lp(-1, -2));
+        overlay(c);
+    }
+
+    /** 手动检查更新：点按才联网，只读 GitHub 最新 Release。 */
+    void checkUpdateManual(TextView button, TextView status) {
+        button.setEnabled(false);
+        button.setText(t("检查中…"));
+        status.setText(t("正在连接 GitHub…"));
+        new Thread(() -> {
+            UpdateCheck.Result result = UpdateCheck.fetchLatest(this);
+            handler.post(() -> {
+                button.setEnabled(true);
+                if (!result.error.isEmpty()) {
+                    button.setText(t("检查更新"));
+                    status.setText(t("检查失败，请检查网络后重试"));
+                } else if (result.newer) {
+                    status.setText(t("发现新版 ") + result.tag);
+                    button.setText(t("去下载 ") + result.tag);
+                    button.setOnClickListener(v -> openUpdateUrl(result.url));
+                } else {
+                    button.setText(t("检查更新"));
+                    status.setText(t("已是最新版本"));
+                }
+            });
+        }, "keyo-update-manual").start();
+    }
+
+    void openUpdateUrl(String url) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (Exception e) {
+            toast(t("打不开下载页面"));
+        }
+    }
+
+    /** 自动推送：解锁进主界面后安排每日后台检查，并至多每 12 小时
+     *  在应用内查一次；有新版弹窗提醒，同一版本一天只弹一次。
+     *  通知权限只问一次，拒绝后应用内提醒照常。 */
+    void maybeAutoUpdate() {
+        if (updateAutoStarted || lockShowing) return;
+        updateAutoStarted = true;
+        UpdateJobService.schedule(this);
+        SharedPreferences prefs = getSharedPreferences(
+                UpdateJobService.PREFS, Context.MODE_PRIVATE);
+        if (Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission(
+                        "android.permission.POST_NOTIFICATIONS")
+                        != PackageManager.PERMISSION_GRANTED
+                && !prefs.getBoolean("notify_asked", false)) {
+            prefs.edit().putBoolean("notify_asked", true).apply();
+            handler.postDelayed(() -> {
+                if (!lockShowing) requestPermissions(new String[]{
+                        "android.permission.POST_NOTIFICATIONS"}, 42);
+            }, 800);
+        }
+        long now = System.currentTimeMillis();
+        if (now - prefs.getLong("last_auto_check", 0)
+                < 12L * 60 * 60 * 1000) return;
+        prefs.edit().putLong("last_auto_check", now).apply();
+        new Thread(() -> {
+            UpdateCheck.Result result = UpdateCheck.fetchLatest(this);
+            if (!result.newer) return;
+            long promptedAt = prefs.getLong("prompted_at", 0);
+            if (result.tag.equals(prefs.getString("prompted_tag", ""))
+                    && now - promptedAt < 24L * 60 * 60 * 1000) return;
+            prefs.edit().putString("prompted_tag", result.tag)
+                    .putLong("prompted_at", now).apply();
+            handler.post(() -> {
+                if (!lockShowing && !overlayShowing)
+                    showUpdatePrompt(result);
+            });
+        }, "keyo-update-auto").start();
+    }
+
+    void showUpdatePrompt(UpdateCheck.Result result) {
+        overlayBackAction = null;
+        LinearLayout c = col();
+        c.addView(overlayHeader(t("软件更新")));
+        LinearLayout card = col();
+        card.setBackground(round(CARD2, 28));
+        card.setPadding(dp(24), dp(22), dp(24), dp(22));
+        card.setGravity(Gravity.CENTER_HORIZONTAL);
+        card.addView(icon(R.drawable.ic_keyo_mark, ACCENT, 56),
+                lpM(dp(56), dp(56), 0, 0, 0, 10));
+        TextView title = tv(t("发现新版 ") + result.tag, 22, INK, true);
+        title.setGravity(Gravity.CENTER);
+        card.addView(title, lpM(-1, -2, 0, 0, 0, 6));
+        TextView sub = tv(t("当前版本 ")
+                + UpdateCheck.currentVersion(this)
+                + " · " + t("作者宋知意"), 14, SUB, false);
+        sub.setGravity(Gravity.CENTER);
+        card.addView(sub, lpM(-1, -2, 0, 0, 0, 16));
+        TextView go = pillButton(t("去下载"), ACCENT, WHITE);
+        go.setOnClickListener(v -> openUpdateUrl(result.url));
+        card.addView(go, lp(-1, dp(52)));
+        TextView later = pillButton(t("稍后"), CARD, SUB);
+        later.setOnClickListener(v -> showMain());
+        card.addView(later, lpM(-1, dp(52), 0, 10, 0, 0));
+        c.addView(card, lp(-1, -2));
         overlay(c);
     }
 

@@ -9,7 +9,7 @@
 **Passwords, verification codes, cards, and passkeys — only on your phone, never in the cloud.**
 
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square&logo=android&logoColor=white)](#build)
-[![Version](https://img.shields.io/badge/version-1.71-b83a5e?style=flat-square)](#download)
+[![Version](https://img.shields.io/badge/version-1.72-b83a5e?style=flat-square)](#download)
 [![Java](https://img.shields.io/badge/Java-pure%20Java-f89820?style=flat-square&logo=openjdk&logoColor=white)](#project-layout)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Local first](https://img.shields.io/badge/data-local%20only-2ea44f?style=flat-square)](#privacy-and-network-use)
@@ -79,12 +79,13 @@ flowchart LR
 
 ## Privacy and network use
 
-Keyo declares the normal `INTERNET` permission (no prompt when opening the app), but there are only two user-triggered network cases:
+Keyo declares the normal `INTERNET` permission (no prompt when opening the app), but there are only three network cases:
 
 | Scenario | Connects to | What is sent |
 | --- | --- | --- |
 | Offline sync | Another phone on the same Wi-Fi | Encrypted sync data, never through a server |
 | Passkey verification | The target site's `assetlinks.json` | Reads a public verification file only; no vault data |
+| Update check | Latest GitHub Release info | Reads the public version number only; pushes a reminder when a new version is out; no vault data |
 
 There are no ads, analytics, crash reporting, or third-party SDKs phoning home.
 
