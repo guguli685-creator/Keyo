@@ -166,7 +166,7 @@ public class L10n {
         put("离线同步只连私网；通行密钥只访问网站 assetlinks 校验", "Offline sync uses private networks only; passkeys only fetch site assetlinks for verification", "オフライン同期はプライベートネットワークのみ。パスキーは検証用にサイトの assetlinks のみ取得", "오프라인 동기화는 사설 네트워크만 사용하고, 패스키는 검증을 위해 사이트 assetlinks만 가져옵니다");
         put("离线同步与通行密钥网站校验，普通权限", "Offline sync and passkey site verification, normal permission", "オフライン同期とパスキーのサイト検証、通常権限", "오프라인 동기화 및 패스키 사이트 검증, 일반 권한");
         put("版本 ", "Version ", "バージョン ", "버전 ");
-        put("作者宋知意", "By Song Zhiyi", "作者：宋知意", "작성자 송즈이");
+        put("作者 Su Wanqing", "Su Wanqing", "作者：Su Wanqing", "작성자 Su Wanqing");
         put("有新版本会自动推送提醒", "New versions are pushed automatically", "新バージョンは自動で通知されます", "새 버전이 자동으로 알려집니다");
         put("检查更新", "Check for updates", "アップデートを確認", "업데이트 확인");
         put("项目地址", "Project page", "プロジェクトページ", "프로젝트 페이지");
@@ -481,7 +481,7 @@ public class L10n {
         put("系统", "System", "システム", "시스템");
         put("系统自动填充", "System autofill", "システム自動入力", "시스템 자동 채우기");
         put("主题、颜色、菜单栏", "Theme, color, menu bar", "テーマ、カラー、メニューバー", "테마, 색상, 메뉴 바");
-        put("作者宋知意 · 版本 1.73", "By Song Zhiyi · Version 1.73", "宋知意 · バージョン 1.73", "송즈이 · 버전 1.73");
+        put("作者 Su Wanqing · 版本 1.74", "Su Wanqing · Version 1.74", "Su Wanqing · バージョン 1.74", "Su Wanqing · 버전 1.74");
         put("动画效果", "Animation effects", "アニメーション効果", "애니메이션 효과");
         put("隐藏账号", "Hide accounts", "アカウントを非表示", "계정 숨기기");
         put("正常显示", "Normal display", "通常表示", "일반 표시");
@@ -722,7 +722,7 @@ public class L10n {
                 + "相册与文件：经系统选择器读取你选中的内容，不申请相册/存储权限。\n"
                 + "自动填充：需在系统设置中手动开启。\n"
                 + "局域网与网络：离线同步仅连接同一 Wi-Fi 的设备；通行密钥为原生应用校验时只访问该网站的 assetlinks 文件；检查更新只读 GitHub 最新版本信息，有新版时自动推送提醒。都不上传库内容。\n\n"
-                + "作者：宋知意\n版本：1.73";
+                + "作者：Su Wanqing\n版本：1.74";
         }
         return "Keyo is a minimal local password vault.\n"
             + "Manage passwords, verification codes, cards, and passkeys. Data stays on this device and never goes through a server.\n\n"
@@ -739,7 +739,7 @@ public class L10n {
             + "Photos and files: read only what you select through the system picker; no photo or storage permission is requested.\n"
             + "Autofill: must be enabled manually in system settings.\n"
             + "Network: offline sync connects only to a device on the same Wi-Fi; passkey verification for native apps fetches only that site’s assetlinks file; update checks read only the latest GitHub release info and push a reminder when a new version is out. Vault contents are never uploaded.\n\n"
-            + "By Song Zhiyi\nVersion 1.73";
+            + "Su Wanqing\nVersion 1.74";
     }
 }
 

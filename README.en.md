@@ -8,8 +8,10 @@
 
 **Passwords, verification codes, cards, and passkeys — only on your phone, never in the cloud.**
 
+By Su Wanqing
+
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square&logo=android&logoColor=white)](#build)
-[![Version](https://img.shields.io/badge/version-1.73-b83a5e?style=flat-square)](#download)
+[![Version](https://img.shields.io/badge/version-1.74-b83a5e?style=flat-square)](#download)
 [![Java](https://img.shields.io/badge/Java-pure%20Java-f89820?style=flat-square&logo=openjdk&logoColor=white)](#project-layout)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Local first](https://img.shields.io/badge/data-local%20only-2ea44f?style=flat-square)](#privacy-and-network-use)
@@ -130,6 +132,6 @@ Keyo/
 
 ## License
 
-[MIT](LICENSE) © 2026 Song Zhiyi
+[MIT](LICENSE) © 2026 Su Wanqing
 
 Third-party libraries and licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
