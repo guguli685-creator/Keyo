@@ -217,6 +217,7 @@
       <a href="#features">功能</a>
       <a href="#security">安全</a>
       <a href="https://github.com/guguli685-creator/Keyo" target="_blank" rel="noopener">开源项目</a>
+      <select id="lang-select" aria-label="Language" style="background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 12px;font:inherit;font-size:14px;font-weight:700;color:var(--rose-dark);cursor:pointer"><option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
     </nav>
   </div>
 </header>
@@ -350,11 +351,76 @@
     <nav class="foot-links">
       <a href="https://github.com/guguli685-creator/Keyo" target="_blank" rel="noopener">GitHub</a>
       <a href="https://github.com/guguli685-creator/Keyo/releases" target="_blank" rel="noopener">下载</a>
-      <a href="https://github.com/guguli685-creator/Keyo/blob/main/README.en.md" target="_blank" rel="noopener">English</a>
     </nav>
   </div>
 </footer>
 
 
+
+<script>
+(function(){
+  var EN={
+    "功能":"Features","安全":"Security","开源项目":"GitHub",
+    "最新版本 v1.74 · 开源免费":"Latest v1.74 · Free & open source",
+    "密码只存手机，":"Passwords stay on your phone,",
+    "不上云。":"never in the cloud.",
+    "Keyo 是极简本地密码库。密码、验证码、卡片与通行密钥整库加密存在你的手机里——无账号、无服务器，数据不经过任何人的手。":"Keyo is a minimal local password vault. Passwords, codes, cards and passkeys are encrypted on your phone — no account, no server, your data never passes through anyone else's hands.",
+    "下载安装包":"Download APK","GitHub 开源地址":"GitHub repository",
+    "Android 8.0 及以上 · 约":"Android 8.0+ · about","覆盖安装保留数据":" · updates keep your data",
+    "整库 AES-256-GCM":"AES-256-GCM vault","无账号无服务器":"No account, no server","MIT 开源":"MIT open source",
+    "整库加密":"Encrypted vault","离线同步 · 不经服务器":"Offline sync · no server",
+    "密码":"Passwords","搜索账号、网站…":"Search accounts, sites…",
+    "全部":"All","常用":"Favorites","工作":"Work","微信":"WeChat","手机号登录":"Phone sign-in",
+    "Google 验证器 · 动态码":"Google Authenticator · code","银行卡":"Bank card","尾号 6688":"Ending 6688",
+    "邮箱":"Email","通行密钥已绑定":"Passkey linked",
+    "一个软件，管好全部凭证":"One app for every credential",
+    "六大模块装进悬浮栏，点哪用哪。界面跟随壁纸动态取色，图标颜色也跟着变。":"Six modules in a floating bar. Dynamic color follows your wallpaper, and the icon color follows too.",
+    "账号、手机号、密码、网址、多备注、分类文件夹与条目头像，找起来一眼定位。":"Accounts, phone numbers, passwords, websites, notes, folders and avatars — easy to find at a glance.",
+    "验证器":"Authenticator","扫码、图片、粘贴链接、手动添加都行，谷歌迁移码和点链接导入一并支持。":"QR scan, image, pasted link or manual entry, plus Google migration codes and tap-to-import links.",
+    "通行密钥":"Passkeys","Android 14+ 系统通行密钥提供方，私钥只存在加密保险箱里，永不显示。":"Android 14+ system passkey provider. Private keys stay inside the encrypted vault and are never shown.",
+    "卡包":"Cards","银行卡与其他卡片集中保管，支持扫码填充，尾号一眼可见。":"Bank and other cards in one place, with scan-to-fill and visible last digits.",
+    "生成器":"Generator","密码学安全随机生成，长度滑一滑或双击直接输，强密码随手就来。":"Cryptographically secure random passwords. Slide, or double-tap to type the length.",
+    "离线同步":"Offline sync","两台手机同一 Wi-Fi 直连，扫码配对加确认码核对，全程不经服务器。":"Two phones connect directly on the same Wi-Fi with QR pairing and a confirmation code. No server involved.",
+    "安全，不靠承诺，靠结构":"Security by structure, not promises",
+    "没有服务器，就没有服务器被攻破这回事。你的主密码在手机本地派生密钥，整库加密成一个文件——换手机时，凭主密码和备份文件就能恢复。":"No server means no server breach. Your master password derives the key locally and encrypts the whole vault into one file — restore on a new phone with your password and a backup.",
+    "主密码":"Master password","只在你脑子里":"Only in your head",
+    "310,000 次派生":"310,000 iterations","整库加密":"Whole-vault encryption",
+    "单个保险箱文件":"One vault file","只存在你的手机":"Only on your phone",
+    "加密与明文分开":"Encrypted and plaintext, separated",
+    "导出分加密、不加密两类，一眼分清。加密导出默认关闭，必须你手动开启。":"Exports are split into encrypted and plaintext, clearly labeled. Encrypted export is off by default and must be turned on manually.",
+    "隐藏账号":"Hidden accounts",
+    "开启后卡片只剩名称，截图分享不露账号；最近任务预览也一并遮罩。":"Cards show names only, so screenshots stay safe. The recents preview is masked too.",
+    "导入不重复":"No duplicate imports",
+    "同一份备份导几次都自动合并，不产生重复条目，旧备份也不会覆盖新密码。":"Importing the same backup repeatedly merges automatically. Old backups never overwrite newer passwords.",
+    "作者 Su Wanqing · MIT 开源":"By Su Wanqing · MIT License",
+    "下载":"Download"
+  };
+  var JA={"功能": "機能", "安全": "セキュリティ", "开源项目": "GitHub", "最新版本 v1.74 · 开源免费": "最新版 v1.74 · 無料オープンソース", "密码只存手机，": "パスワードはスマホだけに、", "不上云。": "クラウドには置かない。", "Keyo 是极简本地密码库。密码、验证码、卡片与通行密钥整库加密存在你的手机里——无账号、无服务器，数据不经过任何人的手。": "Keyo はミニマルなローカルパスワード保管庫です。パスワード、コード、カード、パスキーはスマホ内で暗号化され、アカウントもサーバーもありません。", "下载安装包": "APKをダウンロード", "GitHub 开源地址": "GitHub リポジトリ", "Android 8.0 及以上 · 约": "Android 8.0+ · 約", "覆盖安装保留数据": " · 更新してもデータ保持", "整库 AES-256-GCM": "AES-256-GCM 保管庫", "无账号无服务器": "アカウント・サーバーなし", "MIT 开源": "MIT オープンソース", "整库加密": "保管庫全体を暗号化", "离线同步 · 不经服务器": "オフライン同期 · サーバーなし", "密码": "パスワード", "搜索账号、网站…": "アカウント・サイトを検索…", "全部": "すべて", "常用": "お気に入り", "工作": "仕事", "微信": "WeChat", "手机号登录": "電話番号ログイン", "Google 验证器 · 动态码": "Google 認証 · コード", "银行卡": "銀行カード", "尾号 6688": "末尾 6688", "邮箱": "メール", "通行密钥已绑定": "パスキー連携済み", "一个软件，管好全部凭证": "すべての認証情報を1つのアプリで", "六大模块装进悬浮栏，点哪用哪。界面跟随壁纸动态取色，图标颜色也跟着变。": "6つのモジュールがフローティングバーに。壁紙に合わせたダイナミックカラーでアイコン色も変わります。", "账号、手机号、密码、网址、多备注、分类文件夹与条目头像，找起来一眼定位。": "アカウント、電話番号、パスワード、サイト、メモ、フォルダ、アバターを一目で探せます。", "验证器": "認証アプリ", "扫码、图片、粘贴链接、手动添加都行，谷歌迁移码和点链接导入一并支持。": "QRスキャン、画像、リンク貼り付け、手動追加、Google移行コード、リンクタップ取り込みに対応。", "通行密钥": "パスキー", "Android 14+ 系统通行密钥提供方，私钥只存在加密保险箱里，永不显示。": "Android 14+ システムパスキープロバイダー。秘密鍵は暗号化保管庫内のみで、表示されません。", "卡包": "カード", "银行卡与其他卡片集中保管，支持扫码填充，尾号一眼可见。": "銀行カードなどをまとめて保管。スキャン入力と末尾番号表示に対応。", "生成器": "ジェネレーター", "密码学安全随机生成，长度滑一滑或双击直接输，强密码随手就来。": "暗号学的に安全なランダム生成。スライド、またはダブルタップで長さを入力。", "离线同步": "オフライン同期", "两台手机同一 Wi-Fi 直连，扫码配对加确认码核对，全程不经服务器。": "同じWi-Fiで2台を直接接続。QRペアリングと確認コードで、サーバーを経由しません。", "安全，不靠承诺，靠结构": "約束ではなく構造で安全に", "没有服务器，就没有服务器被攻破这回事。你的主密码在手机本地派生密钥，整库加密成一个文件——换手机时，凭主密码和备份文件就能恢复。": "サーバーがなければ侵害もありません。マスターパスワードからローカルで鍵を導出し、保管庫全体を1ファイルに暗号化します。", "主密码": "マスターパスワード", "只在你脑子里": "頭の中だけに", "310,000 次派生": "310,000回導出", "单个保险箱文件": "単一の保管庫ファイル", "只存在你的手机": "スマホ内のみ", "加密与明文分开": "暗号化と平文を分離", "导出分加密、不加密两类，一眼分清。加密导出默认关闭，必须你手动开启。": "エクスポートは暗号化と平文に分かれ一目瞭然。暗号化エクスポートは既定オフで手動オンが必要です。", "隐藏账号": "アカウント非表示", "开启后卡片只剩名称，截图分享不露账号；最近任务预览也一并遮罩。": "カードは名前だけになり、スクリーンショットも安全。最近のタスクプレビューも隠します。", "导入不重复": "重複インポートなし", "同一份备份导几次都自动合并，不产生重复条目，旧备份也不会覆盖新密码。": "同じバックアップを何度取り込んでも自動マージ。古いバックアップが新しいパスワードを上書きしません。", "作者 Su Wanqing · MIT 开源": "作者 Su Wanqing · MIT ライセンス", "下载": "ダウンロード"};
+  var KO={"功能": "기능", "安全": "보안", "开源项目": "GitHub", "最新版本 v1.74 · 开源免费": "최신 버전 v1.74 · 무료 오픈소스", "密码只存手机，": "비밀번호는 휴대폰에만,", "不上云。": "클라우드에는 없습니다.", "Keyo 是极简本地密码库。密码、验证码、卡片与通行密钥整库加密存在你的手机里——无账号、无服务器，数据不经过任何人的手。": "Keyo는 미니멀한 로컬 비밀번호 보관함입니다. 비밀번호, 코드, 카드, 패스키가 휴대폰에서 암호화되며 계정도 서버도 없습니다.", "下载安装包": "APK 다운로드", "GitHub 开源地址": "GitHub 저장소", "Android 8.0 及以上 · 约": "Android 8.0+ · 약", "覆盖安装保留数据": " · 업데이트 시 데이터 유지", "整库 AES-256-GCM": "AES-256-GCM 보관함", "无账号无服务器": "계정·서버 없음", "MIT 开源": "MIT 오픈소스", "整库加密": "보관함 전체 암호화", "离线同步 · 不经服务器": "오프라인 동기화 · 서버 없음", "密码": "비밀번호", "搜索账号、网站…": "계정, 사이트 검색…", "全部": "전체", "常用": "즐겨찾기", "工作": "업무", "微信": "WeChat", "手机号登录": "전화번호 로그인", "Google 验证器 · 动态码": "Google 인증 · 코드", "银行卡": "은행 카드", "尾号 6688": "끝번호 6688", "邮箱": "이메일", "通行密钥已绑定": "패스키 연결됨", "一个软件，管好全部凭证": "모든 자격 증명을 하나의 앱으로", "六大模块装进悬浮栏，点哪用哪。界面跟随壁纸动态取色，图标颜色也跟着变。": "여섯 모듈이 플로팅 바에 있습니다. 배경화면 동적 색상에 맞춰 아이콘 색상도 바뀝니다.", "账号、手机号、密码、网址、多备注、分类文件夹与条目头像，找起来一眼定位。": "계정, 전화번호, 비밀번호, 웹사이트, 메모, 폴더, 아바타를 한눈에 찾습니다.", "验证器": "인증 앱", "扫码、图片、粘贴链接、手动添加都行，谷歌迁移码和点链接导入一并支持。": "QR 스캔, 이미지, 링크 붙여넣기, 수동 추가, Google 마이그레이션 코드와 링크 가져오기를 지원합니다.", "通行密钥": "패스키", "Android 14+ 系统通行密钥提供方，私钥只存在加密保险箱里，永不显示。": "Android 14+ 시스템 패스키 제공자입니다. 개인 키는 암호화된 보관함 안에만 있으며 표시되지 않습니다.", "卡包": "카드", "银行卡与其他卡片集中保管，支持扫码填充，尾号一眼可见。": "은행 카드 등을 한곳에 보관하고 스캔 입력과 끝번호 표시를 지원합니다.", "生成器": "생성기", "密码学安全随机生成，长度滑一滑或双击直接输，强密码随手就来。": "암호학적으로 안전한 무작위 생성입니다. 슬라이드하거나 두 번 탭해 길이를 입력하세요.", "离线同步": "오프라인 동기화", "两台手机同一 Wi-Fi 直连，扫码配对加确认码核对，全程不经服务器。": "같은 Wi-Fi에서 두 휴대폰이 직접 연결됩니다. QR 페어링과 확인 코드로 서버를 거치지 않습니다.", "安全，不靠承诺，靠结构": "약속이 아닌 구조로 안전하게", "没有服务器，就没有服务器被攻破这回事。你的主密码在手机本地派生密钥，整库加密成一个文件——换手机时，凭主密码和备份文件就能恢复。": "서버가 없으면 서버 침해도 없습니다. 마스터 비밀번호로 로컬에서 키를 파생해 보관함 전체를 하나의 파일로 암호화합니다.", "主密码": "마스터 비밀번호", "只在你脑子里": "머릿속에만", "310,000 次派生": "310,000회 파생", "单个保险箱文件": "단일 보관함 파일", "只存在你的手机": "휴대폰에만", "加密与明文分开": "암호화와 평문 분리", "导出分加密、不加密两类，一眼分清。加密导出默认关闭，必须你手动开启。": "내보내기는 암호화와 평문으로 나뉘어 한눈에 구분됩니다. 암호화 내보내기는 기본 꺼짐이며 수동으로 켜야 합니다.", "隐藏账号": "계정 숨기기", "开启后卡片只剩名称，截图分享不露账号；最近任务预览也一并遮罩。": "카드에 이름만 남아 스크린샷 공유가 안전합니다. 최근 작업 미리보기도 가립니다.", "导入不重复": "중복 가져오기 없음", "同一份备份导几次都自动合并，不产生重复条目，旧备份也不会覆盖新密码。": "같은 백업을 여러 번 가져와도 자동 병합됩니다. 오래된 백업이 새 비밀번호를 덮지 않습니다.", "作者 Su Wanqing · MIT 开源": "작성자 Su Wanqing · MIT 라이선스", "下载": "다운로드"};
+  var DICTS={en:EN,ja:JA,ko:KO};
+  var TITLES={zh:'Keyo — 极简本地密码库',en:'Keyo — Minimal local password vault',ja:'Keyo — ミニマルなローカルパスワード保管庫',ko:'Keyo — 미니멀 로컬 비밀번호 보관함'};
+  var nodes=[];
+  function collect(){
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    var n; while(n=walker.nextNode()){
+      var t=n.nodeValue.trim();
+      if(t && EN[t]) nodes.push({node:n,zh:n.nodeValue,key:t});
+    }
+  }
+  function apply(lang){
+    nodes.forEach(function(item){ var d=DICTS[lang]; item.node.nodeValue = d && d[item.key] ? item.zh.replace(item.key,d[item.key]) : item.zh; });
+    document.documentElement.lang = lang==='zh' ? 'zh-CN' : lang;
+    document.title = TITLES[lang] || TITLES.zh;
+    var sel=document.getElementById('lang-select');
+    if(sel) sel.value = lang;
+    try{localStorage.setItem('keyo-lang',lang);}catch(e){}
+  }
+  collect();
+  var saved='zh'; try{saved=localStorage.getItem('keyo-lang')||'zh';}catch(e){}
+  if(saved && saved!=='zh') apply(saved);
+  var sel=document.getElementById('lang-select');
+  if(sel) sel.addEventListener('change',function(){ apply(sel.value); });
+})();
+</script>
 </body>
 </html>
