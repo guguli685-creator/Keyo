@@ -14,7 +14,9 @@
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Local first](https://img.shields.io/badge/data-local%20only-2ea44f?style=flat-square)](#隐私与联网)
 
-[下载](#下载) · [功能](#功能) · [安全](#安全模型) · [隐私](#隐私与联网) · [构建](#构建) · [English](#english)
+**简体中文** · [English](README.en.md)
+
+[下载](#下载) · [功能](#功能) · [安全](#安全模型) · [隐私](#隐私与联网) · [构建](#构建)
 
 </div>
 
@@ -126,6 +128,8 @@ Keyo/
 ```
 
 ## English
+
+Full English documentation: **[README.en.md](README.en.md)**
 
 Keyo is a minimal, local-only password vault for Android. It manages passwords, TOTP codes, cards, and passkeys with no account, no server, and no cloud sync. The vault is a single AES-256-GCM encrypted file whose key is derived from your master password with PBKDF2-HMAC-SHA256 (310,000 iterations). It supports system autofill, Android 14+ passkey provider integration, offline same-Wi-Fi sync, encrypted/plain CSV and Bitwarden JSON import/export with duplicate merging, hidden-account mode, dynamic color, and four languages.
 
