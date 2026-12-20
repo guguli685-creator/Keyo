@@ -11,17 +11,20 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
-/** 软件更新检查：只读 GitHub 最新 Release 信息，不带任何库内数据。
- *  手动点「检查更新」或自动推送检查时才联网。 */
+/** 软件更新检查：只读公开版本信息，不带任何库内数据。
+ *  先读官网 version.json（GitHub Pages），失败再读 GitHub API；
+ *  api.github.com 在部分网络下连不上，双路互备。 */
 final class UpdateCheck {
+    static final String VERSION_JSON =
+            "https://guguli685-creator.github.io/Keyo/version.json";
     static final String LATEST_API =
             "https://api.github.com/repos/guguli685-creator/Keyo/releases/latest";
     static final String RELEASES_PAGE =
             "https://github.com/guguli685-creator/Keyo/releases";
 
     static final class Result {
-        final String tag;      // 如 v1.72
-        final String version;  // 如 1.72
+        final String tag;      // 如 v1.73
+        final String version;  // 如 1.73
         final String url;
         final boolean newer;
         final String error;
@@ -50,12 +53,23 @@ final class UpdateCheck {
 
     /** 同步联网，必须在后台线程调用。 */
     static Result fetchLatest(Context ctx) {
+        Result site = fetch(ctx, VERSION_JSON, false);
+        if (site.error.isEmpty()) return site;
+        Result api = fetch(ctx, LATEST_API, true);
+        if (api.error.isEmpty()) return api;
+        return new Result("", "", RELEASES_PAGE, false,
+                site.error + " / " + api.error);
+    }
+
+    private static Result fetch(Context ctx, String address,
+            boolean githubApi) {
         HttpURLConnection conn = null;
         try {
-            conn = (HttpURLConnection) new URL(LATEST_API).openConnection();
-            conn.setConnectTimeout(6000);
-            conn.setReadTimeout(6000);
-            conn.setRequestProperty("Accept", "application/vnd.github+json");
+            conn = (HttpURLConnection) new URL(address).openConnection();
+            conn.setConnectTimeout(10000);
+            conn.setReadTimeout(10000);
+            conn.setRequestProperty("Accept", githubApi
+                    ? "application/vnd.github+json" : "application/json");
             conn.setRequestProperty("User-Agent",
                     "Keyo/" + currentVersion(ctx));
             int code = conn.getResponseCode();
@@ -76,12 +90,18 @@ final class UpdateCheck {
                 body = new String(out.toByteArray(), StandardCharsets.UTF_8);
             }
             JSONObject json = new JSONObject(body);
-            String tag = json.optString("tag_name", "").trim();
-            String url = json.optString("html_url", RELEASES_PAGE).trim();
-            String version = tag.startsWith("v") || tag.startsWith("V")
-                    ? tag.substring(1) : tag;
+            String tag = githubApi
+                    ? json.optString("tag_name", "").trim()
+                    : json.optString("tag", "").trim();
+            String version = githubApi
+                    ? (tag.startsWith("v") || tag.startsWith("V")
+                            ? tag.substring(1) : tag)
+                    : json.optString("version", "").trim();
+            if (tag.isEmpty() && !version.isEmpty()) tag = "v" + version;
+            String url = json.optString(githubApi ? "html_url" : "url",
+                    RELEASES_PAGE).trim();
             if (version.isEmpty())
-                return new Result(tag, version, url, false, "no tag");
+                return new Result(tag, version, url, false, "no version");
             boolean newer = compare(version, currentVersion(ctx)) > 0;
             return new Result(tag, version,
                     url.isEmpty() ? RELEASES_PAGE : url, newer, "");

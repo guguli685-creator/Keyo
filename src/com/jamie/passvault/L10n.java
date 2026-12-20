@@ -172,6 +172,7 @@ public class L10n {
         put("项目地址", "Project page", "プロジェクトページ", "프로젝트 페이지");
         put("检查中…", "Checking…", "確認中…", "확인 중…");
         put("正在连接 GitHub…", "Connecting to GitHub…", "GitHub に接続中…", "GitHub에 연결 중…");
+        put("检查失败：", "Check failed: ", "確認に失敗：", "확인 실패: ");
         put("检查失败，请检查网络后重试", "Check failed. Check your network and retry.", "確認に失敗しました。ネットワークを確認して再試行してください。", "확인에 실패했습니다. 네트워크를 확인하고 다시 시도하세요.");
         put("发现新版 ", "New version ", "新バージョン ", "새 버전 ");
         put("去下载 ", "Download ", "ダウンロード ", "다운로드 ");
@@ -480,7 +481,7 @@ public class L10n {
         put("系统", "System", "システム", "시스템");
         put("系统自动填充", "System autofill", "システム自動入力", "시스템 자동 채우기");
         put("主题、颜色、菜单栏", "Theme, color, menu bar", "テーマ、カラー、メニューバー", "테마, 색상, 메뉴 바");
-        put("作者宋知意 · 版本 1.72", "By Song Zhiyi · Version 1.72", "宋知意 · バージョン 1.72", "송즈이 · 버전 1.72");
+        put("作者宋知意 · 版本 1.73", "By Song Zhiyi · Version 1.73", "宋知意 · バージョン 1.73", "송즈이 · 버전 1.73");
         put("动画效果", "Animation effects", "アニメーション効果", "애니메이션 효과");
         put("隐藏账号", "Hide accounts", "アカウントを非表示", "계정 숨기기");
         put("正常显示", "Normal display", "通常表示", "일반 표시");
@@ -721,7 +722,7 @@ public class L10n {
                 + "相册与文件：经系统选择器读取你选中的内容，不申请相册/存储权限。\n"
                 + "自动填充：需在系统设置中手动开启。\n"
                 + "局域网与网络：离线同步仅连接同一 Wi-Fi 的设备；通行密钥为原生应用校验时只访问该网站的 assetlinks 文件；检查更新只读 GitHub 最新版本信息，有新版时自动推送提醒。都不上传库内容。\n\n"
-                + "作者：宋知意\n版本：1.72";
+                + "作者：宋知意\n版本：1.73";
         }
         return "Keyo is a minimal local password vault.\n"
             + "Manage passwords, verification codes, cards, and passkeys. Data stays on this device and never goes through a server.\n\n"
@@ -738,7 +739,7 @@ public class L10n {
             + "Photos and files: read only what you select through the system picker; no photo or storage permission is requested.\n"
             + "Autofill: must be enabled manually in system settings.\n"
             + "Network: offline sync connects only to a device on the same Wi-Fi; passkey verification for native apps fetches only that site’s assetlinks file; update checks read only the latest GitHub release info and push a reminder when a new version is out. Vault contents are never uploaded.\n\n"
-            + "By Song Zhiyi\nVersion 1.72";
+            + "By Song Zhiyi\nVersion 1.73";
     }
 }
 

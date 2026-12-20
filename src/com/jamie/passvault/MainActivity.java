@@ -80,7 +80,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Keyo 极简密码库 v1.72，作者宋知意。
+/** Keyo 极简密码库 v1.73，作者宋知意。
  *  M3 Expressive：大圆角 tonal 卡片 + 底部悬浮栏。 */
 public class MainActivity extends Activity {
     // M3E tonal palette（深青绿，区别于 Monica 的灰绿卡）
@@ -6869,7 +6869,7 @@ public class MainActivity extends Activity {
                 false, false, this::permissionsPage));
         // —— 关于 ——
         list.add(new SettingEntry(t("关于"), R.drawable.ic_info, t("关于 Keyo"),
-                t("作者宋知意 · 版本 1.72"), "关于 版本 作者 宋知意 检查更新 更新 about version update", false, false,
+                t("作者宋知意 · 版本 1.73"), "关于 版本 作者 宋知意 检查更新 更新 about version update", false, false,
                 this::aboutPage));
         list.add(new SettingEntry(t("关于"), R.drawable.ic_link, t("项目地址"),
                 "github.com/guguli685-creator/Keyo",
@@ -7555,7 +7555,7 @@ public class MainActivity extends Activity {
                 button.setEnabled(true);
                 if (!result.error.isEmpty()) {
                     button.setText(t("检查更新"));
-                    status.setText(t("检查失败，请检查网络后重试"));
+                    status.setText(t("检查失败：") + result.error);
                 } else if (result.newer) {
                     status.setText(t("发现新版 ") + result.tag);
                     button.setText(t("去下载 ") + result.tag);
