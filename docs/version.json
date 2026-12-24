@@ -1,5 +1,7 @@
 {
   "version": "1.75",
   "tag": "v1.75",
-  "url": "https://github.com/guguli685-creator/Keyo/releases/tag/v1.75"
+  "url": "https://github.com/guguli685-creator/Keyo/releases/tag/v1.75",
+  "apk_url": "https://github.com/guguli685-creator/Keyo/releases/download/v1.75/Keyo-v1.75.apk",
+  "sha256": "da845c33afc6653f51373ac182e66cf25ad8686f757eafc037ef4a380a94ea2c"
 }
