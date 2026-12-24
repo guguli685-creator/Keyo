@@ -3,6 +3,7 @@ package com.jamie.passvault;
 import android.content.Context;
 import android.content.pm.PackageInfo;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
@@ -28,14 +29,26 @@ final class UpdateCheck {
         final String url;
         final boolean newer;
         final String error;
+        final String apkUrl;   // 官方 APK 直链，自动下载用
+        final String sha256;   // 官网 version.json 给出的校验值
+        final String shaUrl;   // GitHub 附件 .sha256 地址，备用校验
 
         Result(String tag, String version, String url, boolean newer,
                 String error) {
+            this(tag, version, url, newer, error, "", "", "");
+        }
+
+        Result(String tag, String version, String url, boolean newer,
+                String error, String apkUrl, String sha256,
+                String shaUrl) {
             this.tag = tag;
             this.version = version;
             this.url = url;
             this.newer = newer;
             this.error = error;
+            this.apkUrl = apkUrl == null ? "" : apkUrl;
+            this.sha256 = sha256 == null ? "" : sha256;
+            this.shaUrl = shaUrl == null ? "" : shaUrl;
         }
     }
 
@@ -103,8 +116,27 @@ final class UpdateCheck {
             if (version.isEmpty())
                 return new Result(tag, version, url, false, "no version");
             boolean newer = compare(version, currentVersion(ctx)) > 0;
+            String apkUrl = "", sha256 = "", shaUrl = "";
+            if (githubApi) {
+                JSONArray assets = json.optJSONArray("assets");
+                if (assets != null) {
+                    for (int i = 0; i < assets.length(); i++) {
+                        JSONObject asset = assets.optJSONObject(i);
+                        if (asset == null) continue;
+                        String name = asset.optString("name", "");
+                        String dl = asset.optString(
+                                "browser_download_url", "").trim();
+                        if (name.endsWith(".apk")) apkUrl = dl;
+                        else if (name.endsWith(".apk.sha256")) shaUrl = dl;
+                    }
+                }
+            } else {
+                apkUrl = json.optString("apk_url", "").trim();
+                sha256 = json.optString("sha256", "").trim();
+            }
             return new Result(tag, version,
-                    url.isEmpty() ? RELEASES_PAGE : url, newer, "");
+                    url.isEmpty() ? RELEASES_PAGE : url, newer, "",
+                    apkUrl, sha256, shaUrl);
         } catch (Exception e) {
             String msg = e.getMessage();
             return new Result("", "", RELEASES_PAGE, false,

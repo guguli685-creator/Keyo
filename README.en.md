@@ -11,7 +11,7 @@
 By Su Wanqing
 
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84?style=flat-square&logo=android&logoColor=white)](#build)
-[![Version](https://img.shields.io/badge/version-1.75-b83a5e?style=flat-square)](#download)
+[![Version](https://img.shields.io/badge/version-1.76-b83a5e?style=flat-square)](#download)
 [![Java](https://img.shields.io/badge/Java-pure%20Java-f89820?style=flat-square&logo=openjdk&logoColor=white)](#project-layout)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 [![Local first](https://img.shields.io/badge/data-local%20only-2ea44f?style=flat-square)](#privacy-and-network-use)

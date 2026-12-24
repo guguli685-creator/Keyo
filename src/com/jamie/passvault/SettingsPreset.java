@@ -106,6 +106,7 @@ public final class SettingsPreset {
         // 隐私与加密开关
         new Spec("hide_accounts", BOOL),
         new Spec("export_encrypt", BOOL),
+        new Spec("auto_download_update", BOOL),
         // 解锁方式开关状态（秘密本身不进预设）
         new Spec("pw_login", BOOL),
         new Spec("bio_enabled", BOOL),

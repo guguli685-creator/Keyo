@@ -171,6 +171,35 @@ public class L10n {
         put("检查更新", "Check for updates", "アップデートを確認", "업데이트 확인");
         put("项目地址", "Project page", "プロジェクトページ", "프로젝트 페이지");
         put("官网", "Official website", "公式サイト", "공식 웹사이트");
+        put("自动下载更新", "Auto-download updates", "アップデートを自動ダウンロード", "업데이트 자동 다운로드");
+        put("已开启 · 下载好通知安装", "On · notify when downloaded", "オン · ダウンロード後に通知", "켜짐 · 다운로드 후 알림");
+        put("已关闭 · 只提醒不下载", "Off · remind only", "オフ · 通知のみ", "꺼짐 · 알림만");
+        put("软件每天后台查一次新版，发现新版自动下载好并校验，下载完发通知，点通知安装。安装前系统会让你确认。",
+                "Keyo checks for a new version daily in the background, downloads and verifies it automatically, then notifies you. Tap the notification to install; the system asks you to confirm first.",
+                "毎日バックグラウンドで新バージョンを確認し、自動でダウンロードと検証をして通知します。通知をタップしてインストール、確認はシステムが行います。",
+                "매일 백그라운드에서 새 버전을 확인하고 자동으로 다운로드·검증한 뒤 알려줍니다. 알림을 눌러 설치하며, 설치 전 시스템이 확인합니다.");
+        put("立即安装 ", "Install ", "インストール ", "설치 ");
+        put("立即安装", "Install now", "今すぐインストール", "지금 설치");
+        put("下载更新 ", "Download ", "ダウンロード ", "다운로드 ");
+        put("下载更新", "Download update", "アップデートをダウンロード", "업데이트 다운로드");
+        put("下载中…", "Downloading…", "ダウンロード中…", "다운로드 중…");
+        put("下载中 ", "Downloading ", "ダウンロード中 ", "다운로드 중 ");
+        put("已下载好，点按安装", "Downloaded. Tap to install.", "ダウンロード完了。タップしてインストール", "다운로드 완료. 눌러서 설치");
+        put("下载失败：", "Download failed: ", "ダウンロード失敗：", "다운로드 실패: ");
+        put("重试下载", "Retry download", "再試行", "다시 다운로드");
+        put("先允许 Keyo 安装应用", "Allow Keyo to install apps first", "まず Keyo のアプリインストールを許可してください", "먼저 Keyo의 앱 설치를 허용하세요");
+        put("打不开安装界面", "Cannot open the installer", "インストーラーを開けません", "설치 화면을 열 수 없습니다");
+        put("安装应用", "Install apps", "アプリのインストール", "앱 설치");
+        put("已允许", "Allowed", "許可済み", "허용됨");
+        put("未允许", "Not allowed", "未許可", "허용 안 됨");
+        put("更新下载好后拉起系统安装界面，安装前由你确认",
+                "Opens the system installer after the update downloads; you confirm before installing",
+                "更新ダウンロード後にシステムインストーラーを開き、インストール前に確認します",
+                "업데이트 다운로드 후 시스템 설치 화면을 열고, 설치 전 확인합니다");
+        put("更新下载好后拉起系统安装界面",
+                "Opens the system installer after the update downloads",
+                "更新ダウンロード後にシステムインストーラーを開きます",
+                "업데이트 다운로드 후 시스템 설치 화면을 엽니다");
         put("检查中…", "Checking…", "確認中…", "확인 중…");
         put("正在连接 GitHub…", "Connecting to GitHub…", "GitHub に接続中…", "GitHub에 연결 중…");
         put("检查失败：", "Check failed: ", "確認に失敗：", "확인 실패: ");
@@ -482,7 +511,7 @@ public class L10n {
         put("系统", "System", "システム", "시스템");
         put("系统自动填充", "System autofill", "システム自動入力", "시스템 자동 채우기");
         put("主题、颜色、菜单栏", "Theme, color, menu bar", "テーマ、カラー、メニューバー", "테마, 색상, 메뉴 바");
-        put("作者 Su Wanqing · 版本 1.75", "Su Wanqing · Version 1.75", "Su Wanqing · バージョン 1.75", "Su Wanqing · 버전 1.75");
+        put("作者 Su Wanqing · 版本 1.76", "Su Wanqing · Version 1.76", "Su Wanqing · バージョン 1.76", "Su Wanqing · 버전 1.76");
         put("动画效果", "Animation effects", "アニメーション効果", "애니메이션 효과");
         put("隐藏账号", "Hide accounts", "アカウントを非表示", "계정 숨기기");
         put("正常显示", "Normal display", "通常表示", "일반 표시");
@@ -722,8 +751,8 @@ public class L10n {
                 + "指纹：仅开启指纹解锁时使用。\n"
                 + "相册与文件：经系统选择器读取你选中的内容，不申请相册/存储权限。\n"
                 + "自动填充：需在系统设置中手动开启。\n"
-                + "局域网与网络：离线同步仅连接同一 Wi-Fi 的设备；通行密钥为原生应用校验时只访问该网站的 assetlinks 文件；检查更新只读 GitHub 最新版本信息，有新版时自动推送提醒。都不上传库内容。\n\n"
-                + "作者：Su Wanqing\n版本：1.75";
+                + "局域网与网络：离线同步仅连接同一 Wi-Fi 的设备；通行密钥为原生应用校验时只访问该网站的 assetlinks 文件；检查更新只读公开版本信息，有新版时自动下载安装包并推送提醒，安装前由你确认。都不上传库内容。\n\n"
+                + "作者：Su Wanqing\n版本：1.76";
         }
         return "Keyo is a minimal local password vault.\n"
             + "Manage passwords, verification codes, cards, and passkeys. Data stays on this device and never goes through a server.\n\n"
@@ -739,8 +768,8 @@ public class L10n {
             + "Fingerprint: used only when fingerprint unlock is enabled.\n"
             + "Photos and files: read only what you select through the system picker; no photo or storage permission is requested.\n"
             + "Autofill: must be enabled manually in system settings.\n"
-            + "Network: offline sync connects only to a device on the same Wi-Fi; passkey verification for native apps fetches only that site’s assetlinks file; update checks read only the latest GitHub release info and push a reminder when a new version is out. Vault contents are never uploaded.\n\n"
-            + "Su Wanqing\nVersion 1.75";
+            + "Network: offline sync connects only to a device on the same Wi-Fi; passkey verification for native apps fetches only that site’s assetlinks file; update checks read only public version info; a new version is downloaded automatically with a reminder, and you confirm before installing. Vault contents are never uploaded.\n\n"
+            + "Su Wanqing\nVersion 1.76";
     }
 }
 

@@ -80,7 +80,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Keyo 极简密码库 v1.75，作者 Su Wanqing。
+/** Keyo 极简密码库 v1.76，作者 Su Wanqing。
  *  M3 Expressive：大圆角 tonal 卡片 + 底部悬浮栏。 */
 public class MainActivity extends Activity {
     // M3E tonal palette（深青绿，区别于 Monica 的灰绿卡）
@@ -6726,6 +6726,20 @@ public class MainActivity extends Activity {
                         : () -> requestPermissions(new String[]{
                                 "android.permission.POST_NOTIFICATIONS"}, 42)),
                 lpM(-1, -2, 0, 0, 0, 10));
+        boolean canInstall = UpdateDownloader.canInstall(this);
+        c.addView(permissionRow(t("安装应用"),
+                canInstall ? t("已允许") : t("未允许"),
+                t("更新下载好后拉起系统安装界面，安装前由你确认"),
+                canInstall ? this::openAppSettings
+                        : () -> {
+                            try {
+                                startActivity(UpdateDownloader
+                                        .installSettingsIntent(this));
+                            } catch (Exception e) {
+                                toast(t("打不开系统设置"));
+                            }
+                        }),
+                lpM(-1, -2, 0, 0, 0, 10));
         c.addView(permissionRow(t("相册与文件"), t("无需授权"),
                 t("未声明相册/存储权限，经系统选择器只读你选中的内容"),
                 () -> toast(t("无需授权"))),
@@ -6741,6 +6755,8 @@ public class MainActivity extends Activity {
             {"INTERNET", t("离线同步、通行密钥校验与检查更新，普通权限")},
             {"POST_NOTIFICATIONS", t("有新版本时自动推送提醒")},
             {"RECEIVE_BOOT_COMPLETED", t("重启后保留每日更新检查")},
+            {"REQUEST_INSTALL_PACKAGES",
+                    t("更新下载好后拉起系统安装界面")},
             {"BIND_AUTOFILL_SERVICE",
                     t("自动填充服务绑定，由系统授予")},
             {"BIND_CREDENTIAL_PROVIDER_SERVICE",
@@ -6869,8 +6885,15 @@ public class MainActivity extends Activity {
                 false, false, this::permissionsPage));
         // —— 关于 ——
         list.add(new SettingEntry(t("关于"), R.drawable.ic_info, t("关于 Keyo"),
-                t("作者 Su Wanqing · 版本 1.75"), "关于 版本 作者 Su Wanqing 检查更新 更新 about version update", false, false,
+                t("作者 Su Wanqing · 版本 1.76"), "关于 版本 作者 Su Wanqing 检查更新 更新 about version update", false, false,
                 this::aboutPage));
+        list.add(new SettingEntry(t("关于"), R.drawable.ic_sync,
+                t("自动下载更新"),
+                UpdateDownloader.autoDownloadOn(this)
+                        ? t("已开启 · 下载好通知安装")
+                        : t("已关闭 · 只提醒不下载"),
+                "自动下载 更新 自动更新 下载 安装 通知 auto download update install",
+                false, false, this::updateSettingsPage));
         list.add(new SettingEntry(t("关于"), R.drawable.ic_globe, t("官网"),
                 "guguli685-creator.github.io/Keyo",
                 "官网 网站 主页 下载 介绍 official website homepage site download", false, false,
@@ -7103,6 +7126,8 @@ public class MainActivity extends Activity {
         }
         m.put("hide_accounts", hideAccounts());
         m.put("export_encrypt", exportEncryptOn());
+        m.put("auto_download_update",
+                UpdateDownloader.autoDownloadOn(this));
         m.put("pw_login", pwLoginEnabled());
         m.put("bio_enabled", bioEnabled());
         m.put("gen_len", genLen);
@@ -7142,6 +7167,7 @@ public class MainActivity extends Activity {
             case "hide_card_show_url": return t("隐藏账号时") + " · " + t("网址");
             case "hide_accounts": return t("隐藏账号");
             case "export_encrypt": return t("导出加密");
+            case "auto_download_update": return t("自动下载更新");
             case "pw_login": return t("主密码登录");
             case "bio_enabled": return t("指纹解锁");
             case "gen_len": return t("生成长度");
@@ -7563,8 +7589,19 @@ public class MainActivity extends Activity {
                     status.setText(t("检查失败：") + result.error);
                 } else if (result.newer) {
                     status.setText(t("发现新版 ") + result.tag);
-                    button.setText(t("去下载 ") + result.tag);
-                    button.setOnClickListener(v -> openUpdateUrl(result.url));
+                    File ready = UpdateDownloader.readyFile(this, result);
+                    if (ready != null) {
+                        button.setText(t("立即安装 ") + result.tag);
+                        button.setOnClickListener(
+                                v -> installReady(ready));
+                    } else if (UpdateDownloader.autoDownloadOn(this)) {
+                        // 自动下载开着：查到新版直接下，下好变安装
+                        startUpdateDownload(result, button, status);
+                    } else {
+                        button.setText(t("下载更新 ") + result.tag);
+                        button.setOnClickListener(v ->
+                                startUpdateDownload(result, button, status));
+                    }
                 } else {
                     button.setText(t("检查更新"));
                     status.setText(t("已是最新版本"));
@@ -7579,6 +7616,88 @@ public class MainActivity extends Activity {
         } catch (Exception e) {
             toast(t("打不开下载页面"));
         }
+    }
+
+    /** 软件里下载更新：带进度，下好校验通过按钮变「立即安装」。 */
+    void startUpdateDownload(UpdateCheck.Result result, TextView button,
+            TextView status) {
+        button.setEnabled(false);
+        button.setText(t("下载中…"));
+        new Thread(() -> {
+            UpdateDownloader.Outcome outcome = UpdateDownloader.download(
+                    this, result, percent -> handler.post(() ->
+                            button.setText(t("下载中 ") + percent + "%")));
+            handler.post(() -> {
+                button.setEnabled(true);
+                if (outcome.file != null) {
+                    if (status != null) status.setText(
+                            t("已下载好，点按安装"));
+                    button.setText(t("立即安装 ") + result.tag);
+                    button.setOnClickListener(
+                            v -> installReady(outcome.file));
+                } else {
+                    if (status != null) status.setText(
+                            t("下载失败：") + outcome.error);
+                    button.setText(t("重试下载"));
+                    button.setOnClickListener(v ->
+                            startUpdateDownload(result, button, status));
+                }
+            });
+        }, "keyo-update-download").start();
+    }
+
+    /** 拉起系统安装界面；没允许安装未知应用先去系统设置开。 */
+    void installReady(File apk) {
+        if (!UpdateDownloader.canInstall(this)) {
+            toast(t("先允许 Keyo 安装应用"));
+            try {
+                startActivity(UpdateDownloader.installSettingsIntent(this));
+            } catch (Exception e) {
+                toast(t("打不开系统设置"));
+            }
+            return;
+        }
+        try {
+            startActivity(UpdateDownloader.installIntent(this, apk));
+        } catch (Exception e) {
+            toast(t("打不开安装界面"));
+        }
+    }
+
+    /** 自动下载更新开关页：默认开，关了只提醒不下载。 */
+    void updateSettingsPage() {
+        overlayBackAction = null;
+        LinearLayout c = col();
+        c.addView(overlayHeader(t("自动下载更新")));
+        LinearLayout swCard = row();
+        swCard.setBackground(round(CARD2, 20));
+        swCard.setPadding(dp(18), dp(15), dp(16), dp(15));
+        swCard.setMinimumHeight(dp(68));
+        LinearLayout swTexts = col();
+        swTexts.addView(tv(t("自动下载更新"), 17, INK, true));
+        TextView swSub = tv(UpdateDownloader.autoDownloadOn(this)
+                ? t("已开启 · 下载好通知安装")
+                : t("已关闭 · 只提醒不下载"), 13, SUB, false);
+        swTexts.addView(swSub, lpM(-2, -2, 0, 2, 0, 0));
+        swCard.addView(swTexts, new LinearLayout.LayoutParams(0, -2, 1));
+        ((LinearLayout.LayoutParams) swTexts.getLayoutParams())
+                .setMargins(0, 0, dp(8), 0);
+        M3Switch sw = new M3Switch(UpdateDownloader.autoDownloadOn(this));
+        sw.setContentDescription(t("自动下载更新"));
+        sw.listener = desired -> {
+            appearancePrefs().edit()
+                    .putBoolean("auto_download_update", desired).apply();
+            swSub.setText(desired
+                    ? t("已开启 · 下载好通知安装")
+                    : t("已关闭 · 只提醒不下载"));
+            pageCache[5] = null;
+            return true;
+        };
+        swCard.addView(sw, lp(dp(52), dp(32)));
+        c.addView(swCard, lp(-1, -2));
+        c.addView(tv(t("软件每天后台查一次新版，发现新版自动下载好并校验，下载完发通知，点通知安装。安装前系统会让你确认。"),
+                13, SUB, false), lpM(-2, -2, 4, 14, 4, 0));
+        overlay(c);
     }
 
     /** 自动推送：解锁进主界面后安排每日后台检查，并至多每 12 小时
@@ -7608,6 +7727,8 @@ public class MainActivity extends Activity {
         new Thread(() -> {
             UpdateCheck.Result result = UpdateCheck.fetchLatest(this);
             if (!result.newer) return;
+            if (UpdateDownloader.autoDownloadOn(this))
+                UpdateDownloader.download(this, result, null);
             long promptedAt = prefs.getLong("prompted_at", 0);
             if (result.tag.equals(prefs.getString("prompted_tag", ""))
                     && now - promptedAt < 24L * 60 * 60 * 1000) return;
@@ -7638,8 +7759,11 @@ public class MainActivity extends Activity {
                 + " · " + t("作者 Su Wanqing"), 14, SUB, false);
         sub.setGravity(Gravity.CENTER);
         card.addView(sub, lpM(-1, -2, 0, 0, 0, 16));
-        TextView go = pillButton(t("去下载"), ACCENT, WHITE);
-        go.setOnClickListener(v -> openUpdateUrl(result.url));
+        File ready = UpdateDownloader.readyFile(this, result);
+        TextView go = pillButton(ready != null
+                ? t("立即安装") : t("下载更新"), ACCENT, WHITE);
+        if (ready != null) go.setOnClickListener(v -> installReady(ready));
+        else go.setOnClickListener(v -> startUpdateDownload(result, go, sub));
         card.addView(go, lp(-1, dp(52)));
         TextView later = pillButton(t("稍后"), CARD, SUB);
         later.setOnClickListener(v -> showMain());
