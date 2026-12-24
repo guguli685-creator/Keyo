@@ -80,7 +80,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** Keyo 极简密码库 v1.74，作者 Su Wanqing。
+/** Keyo 极简密码库 v1.75，作者 Su Wanqing。
  *  M3 Expressive：大圆角 tonal 卡片 + 底部悬浮栏。 */
 public class MainActivity extends Activity {
     // M3E tonal palette（深青绿，区别于 Monica 的灰绿卡）
@@ -6869,8 +6869,13 @@ public class MainActivity extends Activity {
                 false, false, this::permissionsPage));
         // —— 关于 ——
         list.add(new SettingEntry(t("关于"), R.drawable.ic_info, t("关于 Keyo"),
-                t("作者 Su Wanqing · 版本 1.74"), "关于 版本 作者 Su Wanqing 检查更新 更新 about version update", false, false,
+                t("作者 Su Wanqing · 版本 1.75"), "关于 版本 作者 Su Wanqing 检查更新 更新 about version update", false, false,
                 this::aboutPage));
+        list.add(new SettingEntry(t("关于"), R.drawable.ic_globe, t("官网"),
+                "guguli685-creator.github.io/Keyo",
+                "官网 网站 主页 下载 介绍 official website homepage site download", false, false,
+                () -> openUpdateUrl(
+                        "https://guguli685-creator.github.io/Keyo/")));
         list.add(new SettingEntry(t("关于"), R.drawable.ic_link, t("项目地址"),
                 "github.com/guguli685-creator/Keyo",
                 "项目地址 GitHub 开源 仓库 源码 project github repository source", false, false,
