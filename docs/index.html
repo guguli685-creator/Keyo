@@ -22,12 +22,15 @@
   button{font:inherit}
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 
-  /* ---------- 顶栏（学 SwitchHosts：左品牌，右语言 + 黑色下载） ---------- */
+  /* ---------- 顶栏 ---------- */
   header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;gap:14px;height:70px}
   .brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;letter-spacing:.2px;line-height:1.4}
   .brand img{width:38px;height:38px;border-radius:12px;background:#fff}
-  .nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+  .nav-links{display:flex;align-items:center;gap:6px}
+  .nav-links a{padding:9px 14px;border-radius:999px;font-size:15px;font-weight:600;color:var(--sub);line-height:1.5}
+  .nav-links a:hover{background:var(--blush);color:var(--rose-dark)}
   .lang-wrap{position:relative}
   #lang-btn{display:inline-flex;align-items:center;gap:7px;background:none;border:0;border-radius:999px;
     padding:10px 12px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;line-height:1.5}
@@ -41,46 +44,34 @@
     font-weight:700;line-height:1.5;white-space:nowrap;transition:transform .18s ease,background .18s ease,border-color .18s ease}
   .btn:active{transform:scale(.97)}
   .btn svg{width:19px;height:19px;flex:none}
-  .btn-black{background:#141114;color:#fff;padding:11px 28px;font-size:15.5px}
-  .btn-black:hover{background:#2c2329}
   .btn-rose{background:var(--rose);color:#fff;box-shadow:0 14px 32px rgba(184,58,94,.28)}
   .btn-rose:hover{background:var(--rose-dark);transform:translateY(-1px)}
   .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid #e3dde0}
   .btn-ghost:hover{border-color:var(--blush2);transform:translateY(-1px)}
   .btn-big{padding:17px 36px;font-size:17px}
 
-  /* ---------- Hero（居中大标题 + 粉色网格底） ---------- */
-  .hero{position:relative;text-align:center;padding:76px 0 0;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;
+  /* ---------- Hero（左右分栏，Keyo 自己的粉色光晕） ---------- */
+  .hero{position:relative;padding:72px 0 84px;overflow:hidden;
     background:
-      radial-gradient(820px 460px at 50% -120px,#fbe9ef 0%,rgba(251,233,239,0) 65%),
-      linear-gradient(#f6eef1 1px,transparent 1px),
-      linear-gradient(90deg,#f6eef1 1px,transparent 1px);
-    background-size:auto,76px 76px,76px 76px;
-    -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 96%);
-            mask-image:linear-gradient(180deg,#000 55%,transparent 96%)}
-  .hero-in{position:relative}
-  .pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);
-    box-shadow:0 8px 24px rgba(60,20,35,.06);border-radius:999px;padding:9px 20px;
-    font-size:14.5px;font-weight:600;color:#3d383d;line-height:1.5}
-  .pill i{width:8px;height:8px;border-radius:50%;background:var(--rose);flex:none}
-  .pill .sep{color:#d8d0d4}
-  .pill .plat{color:var(--sub)}
-  h1{margin-top:34px;font-size:clamp(46px,7.2vw,78px);line-height:1.14;font-weight:850;letter-spacing:-1px}
-  .lead{margin:28px auto 0;max-width:720px;font-size:19px;line-height:1.8;color:var(--sub)}
-  .cta{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:40px}
-  .hero-note{margin-top:20px;font-size:14px;color:var(--faint)}
+      radial-gradient(760px 520px at 88% -140px,#f9d7e1 0%,rgba(249,215,225,0) 62%),
+      radial-gradient(640px 460px at -160px 380px,#e4f2ea 0%,rgba(228,242,234,0) 58%),
+      #fff8f9}
+  .hero-in{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:9px;background:var(--blush);border:1px solid var(--blush2);
+    border-radius:999px;padding:8px 17px;font-size:14px;font-weight:700;color:var(--rose-dark);line-height:1.5}
+  .pill i{width:8px;height:8px;border-radius:50%;background:#35b57f;flex:none}
+  h1{margin-top:26px;font-size:clamp(42px,5.6vw,62px);line-height:1.2;font-weight:850;letter-spacing:-.5px}
+  h1 .rose{color:var(--rose)}
+  .lead{margin-top:22px;max-width:30em;font-size:18px;line-height:1.85;color:var(--sub)}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+  .hero-note{margin-top:18px;font-size:14px;color:var(--faint)}
 
   /* ---------- 动画宣传卡 ---------- */
-  .promo-zone{position:relative;margin:58px auto 0;max-width:880px;text-align:left}
-  .promo{position:relative;border:1px solid var(--line);border-bottom:0;border-radius:30px 30px 0 0;
+  .promo-zone{position:relative;text-align:left}
+  .promo{position:relative;border:1.5px solid var(--blush2);border-radius:38px;
     background:linear-gradient(165deg,#fff 0%,#fdf3f6 60%,#eef5f0 100%);
-    box-shadow:0 -18px 60px rgba(150,44,76,.08);padding:36px 34px 0;min-height:580px;overflow:hidden}
-  .promo-bar{display:flex;align-items:center;gap:8px;padding-bottom:26px}
-  .promo-bar i{width:12px;height:12px;border-radius:50%}
-  .promo-bar i:nth-child(1){background:#f0a3a3}.promo-bar i:nth-child(2){background:#f2cf9b}.promo-bar i:nth-child(3){background:#a9d8b8}
-  .promo-bar span{margin:0 auto;font-size:13.5px;font-weight:600;color:var(--faint);line-height:1.5}
-  .promo-scene{position:absolute;left:34px;right:34px;top:92px;bottom:104px;max-width:540px;margin:0 auto;
+    box-shadow:0 28px 64px rgba(150,44,76,.14);padding:36px 34px 0;min-height:600px;overflow:hidden}
+  .promo-scene{position:absolute;left:34px;right:34px;top:40px;bottom:104px;
     opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
   .promo-scene.active{opacity:1;transform:none}
   .promo-scene h3{font-size:29px;font-weight:850;margin-bottom:18px;line-height:1.4}
@@ -131,54 +122,47 @@
   .promo-dots i.on{width:26px;background:var(--rose)}
 
   /* ---------- 通用区块 ---------- */
-  section{padding:88px 0 0}
-  .sec-intro{text-align:center;max-width:760px;margin:0 auto 44px;
-    font-size:clamp(21px,3vw,27px);font-weight:650;line-height:1.65;color:#3d383d}
-  .sec-intro h2{font-size:clamp(30px,4.4vw,42px);font-weight:850;letter-spacing:-.5px;line-height:1.3;color:var(--ink)}
-  .sec-intro p{margin-top:14px;font-size:17px;font-weight:400;color:var(--sub);line-height:1.8}
+  section{padding:84px 0 0}
+  .sec-intro{max-width:680px;margin-bottom:40px}
+  .sec-intro h2{font-size:clamp(29px,4vw,38px);font-weight:850;letter-spacing:-.5px;line-height:1.32;color:var(--ink)}
+  .sec-intro p{margin-top:13px;font-size:16.5px;color:var(--sub);line-height:1.85}
 
-  /* 特性大卡片：一张卡、发丝分隔（学 SwitchHosts） */
-  .feature-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
-    display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
-  .feature{background:#fff;padding:38px 36px}
-  .feature .icon{width:58px;height:58px;border-radius:17px;background:var(--blush);color:var(--rose);
-    display:grid;place-items:center;margin-bottom:22px}
+  /* 特性：独立小卡片，圆形图标 */
+  .feature-card{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+  .feature{background:#fff;border:1px solid var(--line);border-radius:26px;padding:29px 27px;
+    transition:transform .2s ease,box-shadow .2s ease}
+  .feature:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(150,44,76,.1)}
+  .feature .icon{width:52px;height:52px;border-radius:50%;background:var(--blush);color:var(--rose);
+    display:grid;place-items:center;margin-bottom:18px}
   .feature .icon svg{width:27px;height:27px}
   .feature h3{font-size:20px;font-weight:800;margin-bottom:9px;line-height:1.45}
   .feature p{color:var(--sub);font-size:15.5px;line-height:1.75}
 
-  /* ---------- 安全 ---------- */
-  .flow{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:12px}
-  .flow .step{background:var(--blush);border:1px solid var(--line);border-radius:20px;padding:18px 22px;text-align:center}
+  /* ---------- 安全：深玫瑰面板 ---------- */
+  .security{background:linear-gradient(155deg,#381b27,#241219);color:#fbeef2;border-radius:40px;padding:56px}
+  .security .sec-intro{margin-bottom:34px}
+  .security .sec-intro h2{color:#fff}
+  .security .sec-intro p{color:#d8b3c0}
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px}
+  .flow .step{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:19px;padding:16px 20px}
   .flow .step b{display:block;font-size:16px;line-height:1.5}
-  .flow .step small{color:var(--sub);font-size:13px;line-height:1.5}
-  .flow .arrow{align-self:center;color:var(--rose);font-size:20px;font-weight:800}
-  .sec-points{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
-    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:44px}
-  .sec-points div{background:#fff;padding:32px 30px}
-  .sec-points b{display:block;font-size:17px;margin-bottom:8px;line-height:1.5}
-  .sec-points p{color:var(--sub);font-size:15px;line-height:1.75}
+  .flow .step small{color:#d8b3c0;font-size:13px;line-height:1.5}
+  .flow .arrow{align-self:center;color:#e58aa8;font-size:20px;font-weight:800}
+  .sec-points{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:34px}
+  .sec-points div{border-top:1px solid rgba(255,255,255,.15);padding-top:18px}
+  .sec-points b{display:block;font-size:16.5px;margin-bottom:6px;line-height:1.5}
+  .sec-points p{color:#d8b3c0;font-size:14.5px;line-height:1.8}
 
-  /* ---------- 深色下载卡（学 SwitchHosts） ---------- */
-  .cta-card{margin-top:88px;border-radius:40px;text-align:center;color:#fff;padding:76px 28px 70px;
-    background:linear-gradient(180deg,#161114 0%,#2a121c 55%,#571c30 100%)}
-  .cta-card img{width:92px;height:92px;border-radius:50%;background:#fff;padding:6px}
-  .cta-card h2{margin-top:30px;font-size:clamp(32px,5vw,46px);font-weight:850;letter-spacing:-.5px;line-height:1.3}
-  .cta-card p{margin:16px auto 0;max-width:560px;color:#d9c3cb;font-size:17px;line-height:1.8}
-  .cta-card .cta{margin-top:38px}
-  .btn-white{background:#fff;color:#161114}
-  .btn-white:hover{transform:translateY(-1px)}
-  .btn-dark-ghost{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.16)}
-  .btn-dark-ghost:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
-
-  /* ---------- 推荐软件 ---------- */
-  .reco{padding:64px 0 0;text-align:center}
-  .reco-label{color:var(--faint);font-size:15px;font-weight:600;line-height:1.5}
-  .reco-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;text-align:left}
-  .reco-card{border:1px solid var(--line);border-radius:26px;padding:28px 30px;display:block;transition:border-color .18s ease,transform .18s ease}
-  .reco-card:hover{border-color:var(--blush2);transform:translateY(-2px)}
-  .reco-card b{font-size:18px;line-height:1.5}
-  .reco-card p{margin-top:6px;color:var(--sub);font-size:15px;line-height:1.7}
+  /* ---------- 下载区：浅粉横排 ---------- */
+  .cta-card{margin-top:84px;border:1.5px solid var(--blush2);border-radius:38px;padding:52px 54px;
+    background:linear-gradient(120deg,#fdf0f3,#fbe7ee 55%,#eef5f0);
+    display:flex;align-items:center;gap:36px}
+  .cta-card img{width:88px;height:88px;border-radius:26px;background:#fff;flex:none;
+    box-shadow:0 18px 40px rgba(184,58,94,.2)}
+  .cta-card h2{font-size:clamp(28px,4vw,38px);font-weight:850;letter-spacing:-.5px;line-height:1.32}
+  .cta-card p{margin-top:10px;color:var(--sub);font-size:16.5px;line-height:1.8}
+  .cta-card .cta{margin:0 0 0 auto;flex-direction:column;align-items:stretch;flex:none}
+  .cta-card .btn-big{padding:15px 32px}
 
   footer{margin-top:76px;border-top:1px solid var(--line);padding:32px 0 44px;color:var(--sub);font-size:14.5px}
   .foot{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
@@ -187,12 +171,19 @@
   .foot-links{margin-left:auto;display:flex;gap:24px;font-weight:600}
   .foot-links a:hover{color:var(--rose)}
 
+  @media (max-width:920px){
+    .hero-in{grid-template-columns:1fr;gap:48px}
+    .lead{max-width:none}
+    .feature-card{grid-template-columns:1fr 1fr}
+    .security{padding:40px 30px;border-radius:32px}
+    .cta-card{flex-direction:column;align-items:flex-start;padding:44px 34px}
+    .cta-card .cta{margin:8px 0 0;flex-direction:row;flex-wrap:wrap}
+  }
   @media (max-width:820px){
-    .feature-card{grid-template-columns:1fr}
     .sec-points{grid-template-columns:1fr}
-    .reco-grid{grid-template-columns:1fr}
     section{padding-top:64px}
     .cta-card{margin-top:64px}
+    .nav-links{display:none}
   }
   @media (max-width:640px){
     .wrap{padding:0 20px}
@@ -200,29 +191,27 @@
     .brand{font-size:19px}
     .brand img{width:34px;height:34px;border-radius:10px}
     #lang-btn{padding:9px 8px;font-size:14px}
-    .btn-black{padding:10px 22px;font-size:14.5px}
-    .hero{padding-top:52px}
-    .pill{font-size:13.5px;padding:8px 16px}
-    h1{margin-top:28px;font-size:47px}
-    .lead{margin-top:24px;font-size:16.5px;line-height:1.85}
-    .cta{gap:10px;margin-top:34px;flex-wrap:nowrap}
-    .btn-big{padding:15px 20px;font-size:15.5px;flex:1}
-    .btn-big svg{width:17px;height:17px}
-    .promo-zone{margin-top:46px}
-    .promo{padding:26px 20px 0;min-height:560px;border-radius:26px 26px 0 0}
-    .promo-scene{left:20px;right:20px;top:84px;bottom:98px}
+    .hero{padding:48px 0 60px}
+    .pill{font-size:13.5px;padding:7px 15px}
+    h1{margin-top:22px;font-size:41px}
+    .lead{margin-top:18px;font-size:16.5px;line-height:1.85}
+    .cta{gap:11px;margin-top:30px;flex-direction:column;align-items:stretch}
+    .btn-big{width:100%;padding:16px 22px;font-size:16.5px}
+    .hero-note{text-align:center}
+    .promo{padding:28px 20px 0;min-height:580px;border-radius:32px}
+    .promo-scene{left:20px;right:20px;top:32px;bottom:98px}
     .promo-scene h3{font-size:25px}
     .promo-code{padding:24px 22px}
     .promo-code .code{font-size:42px;letter-spacing:5px}
     .promo-foot{padding:44px 20px 22px}
-    .feature{padding:32px 28px}
-    .sec-points div{padding:28px}
+    .feature-card{grid-template-columns:1fr}
+    .feature{padding:27px 25px}
+    .security{padding:34px 24px;border-radius:28px}
     .flow{flex-direction:column;align-items:stretch}
-    .flow .arrow{transform:rotate(90deg)}
-    .cta-card{border-radius:34px;padding:60px 22px 56px}
-    .cta-card img{width:82px;height:82px}
-    .cta-card .cta{flex-direction:column}
-    .cta-card .btn-big{width:100%}
+    .flow .arrow{transform:rotate(90deg);align-self:center}
+    .cta-card{border-radius:32px;padding:40px 26px;gap:24px}
+    .cta-card img{width:76px;height:76px;border-radius:22px}
+    .cta-card .cta{flex-direction:column;align-self:stretch}
     .foot{flex-direction:column;align-items:flex-start}
     .foot-links{margin-left:0}
   }
@@ -238,6 +227,11 @@
   <div class="wrap nav">
     <a class="brand" href="#"><img src="keyo-logo.svg" alt="Keyo">Keyo</a>
     <div class="nav-right">
+      <nav class="nav-links">
+        <a href="#features">功能</a>
+        <a href="#security">安全</a>
+        <a href="https://github.com/guguli685-creator/Keyo" target="_blank" rel="noopener">GitHub</a>
+      </nav>
       <span class="lang-wrap">
         <button id="lang-btn" type="button" aria-haspopup="true">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.6 3.9 9S14.6 18.5 12 21c-2.6-2.5-3.9-5.6-3.9-9S9.4 5.5 12 3Z"/></svg>
@@ -251,7 +245,6 @@
           <button type="button" data-lang="ko">한국어</button>
         </span>
       </span>
-      <a class="btn btn-black" href="https://github.com/guguli685-creator/Keyo/releases/download/v1.74/Keyo-v1.74.apk">下载</a>
     </div>
   </div>
 </header>
@@ -260,24 +253,25 @@
   <!-- Hero -->
   <div class="hero">
     <div class="wrap hero-in">
-      <span class="pill"><i></i><span>免费 · 开源</span><span class="sep">|</span><span class="plat">Android · v1.74</span></span>
-      <h1><span>让密码管理</span><br><span>变得简单</span></h1>
-      <p class="lead">Keyo 是一款极简本地密码库。密码、验证码、卡片与通行密钥整库加密，只存手机。无账号、无服务器、不上云。</p>
+      <div>
+      <span class="pill"><i></i><span>本地优先 · 开源免费</span></span>
+      <h1><span>密码只住在</span><br><span class="rose">你的手机里。</span></h1>
+      <p class="lead">Keyo 把密码、验证码、卡片和通行密钥锁进一个加密文件。没有账号要注册，没有服务器会宕机，断网也能用。</p>
       <div class="cta">
         <a class="btn btn-rose btn-big" href="https://github.com/guguli685-creator/Keyo/releases/download/v1.74/Keyo-v1.74.apk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 20h16"/></svg>
-          <span>免费下载</span>
+          <span>下载 Keyo v1.74</span>
         </a>
         <a class="btn btn-ghost btn-big" href="https://github.com/guguli685-creator/Keyo" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34a2.65 2.65 0 0 0-1.11-1.46c-.91-.62.07-.61.07-.61a2.1 2.1 0 0 1 1.53 1 2.13 2.13 0 0 0 2.91.83 2.14 2.14 0 0 1 .63-1.33c-2.22-.25-4.56-1.11-4.56-4.94a3.85 3.85 0 0 1 1.02-2.67 3.6 3.6 0 0 1 .1-2.64s.83-.27 2.72 1a9.4 9.4 0 0 1 4.96 0c1.89-1.28 2.72-1 2.72-1a3.6 3.6 0 0 1 .1 2.64 3.85 3.85 0 0 1 1.02 2.67c0 3.84-2.34 4.68-4.57 4.93a2.4 2.4 0 0 1 .68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-          <span>在 GitHub 查看</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+          <span>查看源码</span>
         </a>
       </div>
       <p class="hero-note">Android 8.0 及以上 · 约 0.8 MB · 覆盖安装保留数据</p>
+      </div>
 
       <div class="promo-zone" aria-hidden="true">
         <div class="promo" id="promo">
-          <div class="promo-bar"><i></i><i></i><i></i><span>Keyo</span></div>
           <div class="promo-scene active">
             <h3>密码</h3>
             <div class="search">⌕&nbsp; 搜索账号、网站…</div>
@@ -323,7 +317,10 @@
   <div class="wrap">
     <!-- 功能 -->
     <section id="features">
-      <p class="sec-intro">专为不想把密码交给云端的人打造。</p>
+      <div class="sec-intro">
+        <h2>六个模块，各管一摊</h2>
+        <p>悬浮栏里点哪用哪，界面颜色跟着壁纸走，图标也一起变。</p>
+      </div>
       <div class="feature-card">
         <div class="feature">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
@@ -354,6 +351,7 @@
 
     <!-- 安全 -->
     <section id="security">
+      <div class="security">
       <div class="sec-intro">
         <h2>安全，不靠承诺，靠结构</h2>
         <p>没有服务器，就没有服务器被攻破这回事。你的主密码在手机本地派生密钥，整库加密成一个文件——换手机时，凭主密码和备份文件就能恢复。</p>
@@ -372,39 +370,29 @@
         <div><b>隐藏账号</b><p>开启后卡片只剩名称，截图分享不露账号；最近任务预览也一并遮罩。</p></div>
         <div><b>导入不重复</b><p>同一份备份导几次都自动合并，不产生重复条目，旧备份也不会覆盖新密码。</p></div>
       </div>
+      </div>
     </section>
 
-    <!-- 深色下载卡 -->
+    <!-- 下载区 -->
     <div class="cta-card">
       <img src="keyo-logo.svg" alt="Keyo">
-      <h2>获取 Keyo</h2>
-      <p>支持 Android，免费下载最新版本 v1.74。</p>
+      <div>
+        <h2>把密码搬回手机</h2>
+        <p>免费开源，Android 8.0 及以上。装好设个主密码，就能开始存。</p>
+      </div>
       <div class="cta">
-        <a class="btn btn-white btn-big" href="https://github.com/guguli685-creator/Keyo/releases/download/v1.74/Keyo-v1.74.apk">
+        <a class="btn btn-rose btn-big" href="https://github.com/guguli685-creator/Keyo/releases/download/v1.74/Keyo-v1.74.apk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 20h16"/></svg>
-          <span>免费下载</span>
+          <span>下载 Keyo v1.74</span>
         </a>
-        <a class="btn btn-dark-ghost btn-big" href="https://github.com/guguli685-creator/Keyo" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34a2.65 2.65 0 0 0-1.11-1.46c-.91-.62.07-.61.07-.61a2.1 2.1 0 0 1 1.53 1 2.13 2.13 0 0 0 2.91.83 2.14 2.14 0 0 1 .63-1.33c-2.22-.25-4.56-1.11-4.56-4.94a3.85 3.85 0 0 1 1.02-2.67 3.6 3.6 0 0 1 .1-2.64s.83-.27 2.72 1a9.4 9.4 0 0 1 4.96 0c1.89-1.28 2.72-1 2.72-1a3.6 3.6 0 0 1 .1 2.64 3.85 3.85 0 0 1 1.02 2.67c0 3.84-2.34 4.68-4.57 4.93a2.4 2.4 0 0 1 .68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-          <span>在 GitHub 查看</span>
+        <a class="btn btn-ghost btn-big" href="https://github.com/guguli685-creator/Keyo" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+          <span>查看源码</span>
         </a>
       </div>
     </div>
 
-    <!-- 推荐软件 -->
-    <div class="reco">
-      <p class="reco-label">推荐软件</p>
-      <div class="reco-grid">
-        <a class="reco-card" href="https://guguli685-creator.github.io/Account-Inspector/" target="_blank" rel="noopener">
-          <b>Account Inspector</b>
-          <p>账号信息只在本地解析，不上传。</p>
-        </a>
-        <a class="reco-card" href="https://github.com/guguli685-creator/google-Schnell" target="_blank" rel="noopener">
-          <b>google-Schnell</b>
-          <p>Google 账号快捷入口与多账号切换。</p>
-        </a>
-      </div>
-    </div>
+
   </div>
 </main>
 
@@ -451,7 +439,13 @@
     "获取 Keyo":"Get Keyo","支持 Android，免费下载最新版本 v1.74。":"For Android. Download the latest version, v1.74, free.",
     "推荐软件":"More software","账号信息只在本地解析，不上传。":"Account details parsed locally, never uploaded.",
     "Google 账号快捷入口与多账号切换。":"Google account shortcuts and multi-account switching.",
-    "作者 Su Wanqing · MIT 开源":"By Su Wanqing · MIT License"
+    "作者 Su Wanqing · MIT 开源":"By Su Wanqing · MIT License",
+    "功能":"Features","安全":"Security","本地优先 · 开源免费":"Local-first · Free & open source",
+    "密码只住在":"Your passwords live","你的手机里。":"only on your phone.",
+    "Keyo 把密码、验证码、卡片和通行密钥锁进一个加密文件。没有账号要注册，没有服务器会宕机，断网也能用。":"Keyo locks your passwords, codes, cards and passkeys into one encrypted file. No account to register, no server to go down, works offline.",
+    "下载 Keyo v1.74":"Download Keyo v1.74","查看源码":"View source",
+    "六个模块，各管一摊":"Six modules, each with its job","悬浮栏里点哪用哪，界面颜色跟着壁纸走，图标也一起变。":"Tap a module in the floating bar. Colors follow your wallpaper, icon included.",
+    "把密码搬回手机":"Bring your passwords back to your phone","免费开源，Android 8.0 及以上。装好设个主密码，就能开始存。":"Free and open source, Android 8.0+. Install, set a master password, start saving."
   };
   var JA={
     "下载":"ダウンロード","免费 · 开源":"無料 · オープンソース",
@@ -483,7 +477,13 @@
     "获取 Keyo":"Keyo を入手","支持 Android，免费下载最新版本 v1.74。":"Android 対応。最新版 v1.74 を無料でダウンロード。",
     "推荐软件":"おすすめソフト","账号信息只在本地解析，不上传。":"アカウント情報はローカルでのみ解析し、アップロードしません。",
     "Google 账号快捷入口与多账号切换。":"Google アカウントのショートカットと複数アカウント切り替え。",
-    "作者 Su Wanqing · MIT 开源":"作者 Su Wanqing · MIT ライセンス"
+    "作者 Su Wanqing · MIT 开源":"作者 Su Wanqing · MIT ライセンス",
+    "功能":"機能","安全":"セキュリティ","本地优先 · 开源免费":"ローカル優先 · 無料オープンソース",
+    "密码只住在":"パスワードは","你的手机里。":"あなたのスマホの中だけ。",
+    "Keyo 把密码、验证码、卡片和通行密钥锁进一个加密文件。没有账号要注册，没有服务器会宕机，断网也能用。":"Keyo はパスワード、コード、カード、パスキーを1つの暗号化ファイルに閉じ込めます。登録アカウントなし、落ちるサーバーなし、オフラインでも使えます。",
+    "下载 Keyo v1.74":"Keyo v1.74 をダウンロード","查看源码":"ソースを見る",
+    "六个模块，各管一摊":"6つのモジュール、それぞれの役割","悬浮栏里点哪用哪，界面颜色跟着壁纸走，图标也一起变。":"フローティングバーでタップしてすぐ使えます。色は壁紙に追従し、アイコンも変わります。",
+    "把密码搬回手机":"パスワードをスマホに戻そう","免费开源，Android 8.0 及以上。装好设个主密码，就能开始存。":"無料オープンソース、Android 8.0+。インストールしてマスターパスワードを設定すれば保存を始められます。"
   };
   var KO={
     "下载":"다운로드","免费 · 开源":"무료 · 오픈소스",
@@ -515,7 +515,13 @@
     "获取 Keyo":"Keyo 받기","支持 Android，免费下载最新版本 v1.74。":"Android 지원. 최신 버전 v1.74를 무료로 다운로드하세요.",
     "推荐软件":"추천 소프트웨어","账号信息只在本地解析，不上传。":"계정 정보는 로컬에서만 분석하며 업로드하지 않습니다.",
     "Google 账号快捷入口与多账号切换。":"Google 계정 바로가기와 다중 계정 전환.",
-    "作者 Su Wanqing · MIT 开源":"작성자 Su Wanqing · MIT 라이선스"
+    "作者 Su Wanqing · MIT 开源":"작성자 Su Wanqing · MIT 라이선스",
+    "功能":"기능","安全":"보안","本地优先 · 开源免费":"로컬 우선 · 무료 오픈소스",
+    "密码只住在":"비밀번호는","你的手机里。":"휴대폰 안에만 삽니다.",
+    "Keyo 把密码、验证码、卡片和通行密钥锁进一个加密文件。没有账号要注册，没有服务器会宕机，断网也能用。":"Keyo는 비밀번호, 코드, 카드, 패스키를 하나의 암호화 파일에 잠급니다. 가입할 계정도, 다운될 서버도 없고 오프라인에서도 됩니다.",
+    "下载 Keyo v1.74":"Keyo v1.74 다운로드","查看源码":"소스 보기",
+    "六个模块，各管一摊":"여섯 모듈, 각자 맡은 일","悬浮栏里点哪用哪，界面颜色跟着壁纸走，图标也一起变。":"플로팅 바에서 눌러 바로 씁니다. 색상은 배경화면을 따르고 아이콘도 함께 바뀝니다.",
+    "把密码搬回手机":"비밀번호를 휴대폰으로 되돌리세요","免费开源，Android 8.0 及以上。装好设个主密码，就能开始存。":"무료 오픈소스, Android 8.0+. 설치하고 마스터 비밀번호를 정하면 바로 저장할 수 있습니다."
   };
   var DICTS={en:EN,ja:JA,ko:KO};
   var TITLES={zh:'Keyo — 极简本地密码库',en:'Keyo — Minimal local password vault',ja:'Keyo — ミニマルなローカルパスワード保管庫',ko:'Keyo — 미니멀 로컬 비밀번호 보관함'};
